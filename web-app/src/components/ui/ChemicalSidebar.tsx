@@ -141,7 +141,9 @@ export function ChemicalSidebar({
   onReset,
 }: ChemicalSidebarProps) {
   const [collapsed, setCollapsed] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+    typeof window !== 'undefined'
+      ? window.innerWidth < 1024 || window.innerHeight < 520
+      : false
   );
   const [sidebarMode, setSidebarMode] = useState<SidebarMode>('chemicals');
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
@@ -170,7 +172,7 @@ export function ChemicalSidebar({
       <button
         type="button"
         onClick={() => setCollapsed(false)}
-        className="absolute left-3 top-3 z-20 flex items-center gap-2 rounded-xl border border-slate-200 bg-white/94 px-3.5 py-2.5 text-xs font-bold text-slate-800 shadow-md backdrop-blur-md hover:border-blue-300 hover:bg-white cursor-pointer"
+        className="absolute left-3 top-3 z-20 flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/94 px-3 py-2 text-xs font-bold text-slate-800 shadow-md backdrop-blur-md hover:border-blue-300 hover:bg-white cursor-pointer [@media(max-height:520px)]:left-2 [@media(max-height:520px)]:top-2 [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1.5 [@media(max-height:520px)]:text-[11px]"
       >
         <PanelLeftOpen className="h-4 w-4 text-blue-600" />
         <span>Hóa chất ({chemicals.length}) • Dụng cụ (6)</span>

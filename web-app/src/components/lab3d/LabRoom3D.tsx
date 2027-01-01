@@ -390,7 +390,11 @@ export function LabRoom3D({ graphicsMode, variant }: LabRoom3DProps) {
         {/* Tabletop slab */}
         <mesh position={[0, -0.09, 0.15]} receiveShadow={isHigh} castShadow={false}>
           <boxGeometry args={[benchWidth, 0.18, benchDepth]} />
-          <meshStandardMaterial map={woodTex} roughness={0.54} metalness={0.04} />
+          {isHigh ? (
+            <meshStandardMaterial map={woodTex} roughness={0.54} metalness={0.04} />
+          ) : (
+            <meshLambertMaterial map={woodTex} />
+          )}
         </mesh>
         {/* Subtle dark edge trim under tabletop */}
         <mesh position={[0, -0.22, 0.15]} castShadow={false}>
@@ -488,13 +492,17 @@ export function LabRoom3D({ graphicsMode, variant }: LabRoom3DProps) {
         {/* Bright Ceramic Tiled Floor */}
         <mesh position={[0, -2.25, 0.2]} rotation={[-Math.PI / 2, 0, 0]} castShadow={false}>
           <planeGeometry args={[15.2, 14.8]} />
-          <meshStandardMaterial map={floorTex} roughness={0.72} />
+          {isHigh ? (
+            <meshStandardMaterial map={floorTex} roughness={0.72} />
+          ) : (
+            <meshLambertMaterial map={floorTex} />
+          )}
         </mesh>
 
         {/* Clean Acoustic Lab Ceiling */}
         <mesh position={[0, 7.6, 0.2]} rotation={[Math.PI / 2, 0, 0]} castShadow={false}>
           <planeGeometry args={[15.2, 14.8]} />
-          <meshStandardMaterial color="#f1f5f9" roughness={0.9} />
+          <meshLambertMaterial color="#f1f5f9" />
         </mesh>
 
         {/* 3 Modern Linear LED Ceiling Light Strips (Emissive only, 0 extra lights -> 60 FPS) */}
@@ -519,25 +527,41 @@ export function LabRoom3D({ graphicsMode, variant }: LabRoom3DProps) {
         {/* BACK WALL (z = -7.2) */}
         <mesh position={[0, 2.675, -7.2]} castShadow={false}>
           <planeGeometry args={[15.2, 9.85]} />
-          <meshStandardMaterial map={wallTex} roughness={0.84} />
+          {isHigh ? (
+            <meshStandardMaterial map={wallTex} roughness={0.84} />
+          ) : (
+            <meshLambertMaterial map={wallTex} />
+          )}
         </mesh>
 
         {/* FRONT WALL behind camera (z = +7.6) */}
         <mesh position={[0, 2.675, 7.6]} rotation={[0, Math.PI, 0]} castShadow={false}>
           <planeGeometry args={[15.2, 9.85]} />
-          <meshStandardMaterial map={wallTex} roughness={0.84} />
+          {isHigh ? (
+            <meshStandardMaterial map={wallTex} roughness={0.84} />
+          ) : (
+            <meshLambertMaterial map={wallTex} />
+          )}
         </mesh>
 
         {/* LEFT WALL (x = -7.6) */}
         <mesh position={[-7.6, 2.675, 0.2]} rotation={[0, Math.PI / 2, 0]} castShadow={false}>
           <planeGeometry args={[14.8, 9.85]} />
-          <meshStandardMaterial map={wallTex} roughness={0.84} />
+          {isHigh ? (
+            <meshStandardMaterial map={wallTex} roughness={0.84} />
+          ) : (
+            <meshLambertMaterial map={wallTex} />
+          )}
         </mesh>
 
         {/* RIGHT WALL (x = +7.6) */}
         <mesh position={[7.6, 2.675, 0.2]} rotation={[0, -Math.PI / 2, 0]} castShadow={false}>
           <planeGeometry args={[14.8, 9.85]} />
-          <meshStandardMaterial map={wallTex} roughness={0.84} />
+          {isHigh ? (
+            <meshStandardMaterial map={wallTex} roughness={0.84} />
+          ) : (
+            <meshLambertMaterial map={wallTex} />
+          )}
         </mesh>
 
         {/* Clean Baseboards around all 4 walls */}

@@ -115,11 +115,14 @@ export function Particles({
   }, []);
 
   const smoothLevelRef = useRef(visualState.liquidLevel);
+  const bubbleWasEmptyRef = useRef(false);
+  const precipWasEmptyRef = useRef(false);
+  const smokeWasEmptyRef = useRef(false);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
-    const lowScale = graphicsMode === 'low' ? 0.55 : 1.0;
+    const lowScale = graphicsMode === 'low' ? 0.34 : 1.0;
 
     smoothLevelRef.current = THREE.MathUtils.lerp(
       smoothLevelRef.current,
@@ -131,44 +134,44 @@ export function Particles({
       Math.max(0.12, smoothLevelRef.current * BEAKER_MAX_LIQUID_HEIGHT);
     const liquidSpan = Math.max(0.1, liquidTopY - BEAKER_INNER_BOTTOM_Y);
 
-    // 1. Rising Gas Bubbles (InstancedMesh - 1 Draw Call)
+    // 1. Rising Gas Bubbles (InstancedMesh - 1 Draw Call; skip GPU upload when idle)
     if (bubbleRef.current) {
       const rate = visualState.bubbleRate;
       const activeCount =
         rate <= 0.01 ? 0 : Math.floor(MAX_BUBBLES * Math.min(1, rate) * lowScale);
-      const isFountain = rate >= 0.95; // Coca-Cola + Mentos explosive nucleation
+      if (activeCount === 0) {
+        if (!bubbleWasEmptyRef.current) {
+          bubbleRef.current.count = 0;
+          bubbleWasEmptyRef.current = true;
+        }
+      } else {
+        bubbleWasEmptyRef.current = false;
+        bubbleRef.current.count = activeCount;
+        const isFountain = rate >= 0.95; // Coca-Cola + Mentos explosive nucleation
 
-      for (let i = 0; i < MAX_BUBBLES; i++) {
-        if (i >= activeCount) {
-          DUMMY.position.set(0, -10, 0);
-          DUMMY.scale.setScalar(0.0001);
+        for (let i = 0; i < activeCount; i++) {
+          const seed = bubbleSeeds[i];
+          const travelSpeed = seed.speed * (0.65 + rate * 1.45);
+          const progress = (seed.phase + t * travelSpeed) % 1;
+
+          const maxRise = isFountain ? liquidSpan + 0.78 : liquidSpan;
+          const y = BEAKER_INNER_BOTTOM_Y + 0.03 + progress * maxRise;
+          const r = seed.radiusRatio * (BEAKER_INNER_RADIUS - 0.05);
+          const wobble = Math.sin(t * seed.wobbleFreq + seed.angle) * 0.03;
+          const x = Math.cos(seed.angle) * r + wobble;
+          const z = Math.sin(seed.angle) * r + wobble;
+
+          const popEnvelope = progress > 0.9 ? (1 - progress) * 10 : 1;
+          const scale = seed.baseScale * (0.65 + progress * 0.65) * popEnvelope;
+
+          DUMMY.position.set(x, y, z);
+          DUMMY.rotation.set(0, 0, 0);
+          DUMMY.scale.setScalar(Math.max(0.001, scale));
           DUMMY.updateMatrix();
           bubbleRef.current.setMatrixAt(i, DUMMY.matrix);
-          continue;
         }
-
-        const seed = bubbleSeeds[i];
-        const travelSpeed = seed.speed * (0.65 + rate * 1.45);
-        const progress = (seed.phase + t * travelSpeed) % 1;
-
-        const maxRise = isFountain ? liquidSpan + 0.78 : liquidSpan;
-        const y = BEAKER_INNER_BOTTOM_Y + 0.03 + progress * maxRise;
-        const r = seed.radiusRatio * (BEAKER_INNER_RADIUS - 0.05);
-        const wobble = Math.sin(t * seed.wobbleFreq + seed.angle) * 0.03;
-        const x = Math.cos(seed.angle) * r + wobble;
-        const z = Math.sin(seed.angle) * r + wobble;
-
-        // Grow slightly as bubbles rise, shrink rapidly when popping at surface
-        const popEnvelope = progress > 0.9 ? (1 - progress) * 10 : 1;
-        const scale = seed.baseScale * (0.65 + progress * 0.65) * popEnvelope;
-
-        DUMMY.position.set(x, y, z);
-        DUMMY.rotation.set(0, 0, 0);
-        DUMMY.scale.setScalar(Math.max(0.001, scale));
-        DUMMY.updateMatrix();
-        bubbleRef.current.setMatrixAt(i, DUMMY.matrix);
+        bubbleRef.current.instanceMatrix.needsUpdate = true;
       }
-      bubbleRef.current.instanceMatrix.needsUpdate = true;
     }
 
     if (bubbleMatRef.current) {
@@ -184,39 +187,39 @@ export function Particles({
       const activeCount =
         amount <= 0.02 ? 0 : Math.floor(MAX_PRECIPITATE * Math.min(1, amount) * lowScale);
 
-      for (let i = 0; i < MAX_PRECIPITATE; i++) {
-        if (i >= activeCount) {
-          DUMMY.position.set(0, -10, 0);
-          DUMMY.scale.setScalar(0.0001);
+      if (activeCount === 0) {
+        if (!precipWasEmptyRef.current) {
+          precipRef.current.count = 0;
+          precipWasEmptyRef.current = true;
+        }
+      } else {
+        precipWasEmptyRef.current = false;
+        precipRef.current.count = activeCount;
+        for (let i = 0; i < activeCount; i++) {
+          const seed = precipSeeds[i];
+          const isSettled = fullySettled || i % 3 !== 0;
+          const r = seed.radiusRatio * (BEAKER_INNER_RADIUS - 0.06);
+          let y: number;
+          if (isSettled) {
+            const radialDome = Math.max(0, 1 - seed.radiusRatio * seed.radiusRatio) * 0.21;
+            y = BEAKER_INNER_BOTTOM_Y + 0.025 + (radialDome + seed.y * 0.05) * amount;
+          } else {
+            const fallCycle = 1 - ((seed.y + t * seed.fallSpeed) % 1);
+            y = BEAKER_INNER_BOTTOM_Y + 0.04 + fallCycle * (liquidSpan * 0.68);
+          }
+
+          const drift = isSettled ? 0 : Math.sin(t * 1.4 + seed.angle) * 0.02;
+          const x = Math.cos(seed.angle) * r + drift;
+          const z = Math.sin(seed.angle) * r - drift;
+
+          DUMMY.position.set(x, y, z);
+          DUMMY.rotation.set(seed.rotX + (isSettled ? 0 : t * 0.45), seed.rotY, 0);
+          DUMMY.scale.setScalar(seed.baseScale * (0.75 + amount * 0.45));
           DUMMY.updateMatrix();
           precipRef.current.setMatrixAt(i, DUMMY.matrix);
-          continue;
         }
-
-        const seed = precipSeeds[i];
-        const isSettled = fullySettled || i % 3 !== 0;
-        const r = seed.radiusRatio * (BEAKER_INNER_RADIUS - 0.06);
-        let y: number;
-        if (isSettled) {
-          // Bám sát bề mặt gợn của khối kết tủa đáy cốc tạo cấu trúc hạt tinh thể tự nhiên
-          const radialDome = Math.max(0, 1 - seed.radiusRatio * seed.radiusRatio) * 0.21;
-          y = BEAKER_INNER_BOTTOM_Y + 0.025 + (radialDome + seed.y * 0.05) * amount;
-        } else {
-          const fallCycle = 1 - ((seed.y + t * seed.fallSpeed) % 1);
-          y = BEAKER_INNER_BOTTOM_Y + 0.04 + fallCycle * (liquidSpan * 0.68);
-        }
-
-        const drift = isSettled ? 0 : Math.sin(t * 1.4 + seed.angle) * 0.02;
-        const x = Math.cos(seed.angle) * r + drift;
-        const z = Math.sin(seed.angle) * r - drift;
-
-        DUMMY.position.set(x, y, z);
-        DUMMY.rotation.set(seed.rotX + (isSettled ? 0 : t * 0.45), seed.rotY, 0);
-        DUMMY.scale.setScalar(seed.baseScale * (0.75 + amount * 0.45));
-        DUMMY.updateMatrix();
-        precipRef.current.setMatrixAt(i, DUMMY.matrix);
+        precipRef.current.instanceMatrix.needsUpdate = true;
       }
-      precipRef.current.instanceMatrix.needsUpdate = true;
     }
 
     if (precipMatRef.current) {
@@ -230,30 +233,31 @@ export function Particles({
       const activeCount =
         smoke <= 0.02 ? 0 : Math.floor(MAX_SMOKE * Math.min(1, smoke) * lowScale);
 
-      for (let i = 0; i < MAX_SMOKE; i++) {
-        if (i >= activeCount) {
-          DUMMY.position.set(0, -10, 0);
-          DUMMY.scale.setScalar(0.0001);
+      if (activeCount === 0) {
+        if (!smokeWasEmptyRef.current) {
+          smokeRef.current.count = 0;
+          smokeWasEmptyRef.current = true;
+        }
+      } else {
+        smokeWasEmptyRef.current = false;
+        smokeRef.current.count = activeCount;
+        for (let i = 0; i < activeCount; i++) {
+          const seed = smokeSeeds[i];
+          const progress = (seed.phase + t * seed.speed) % 1;
+          const y = Math.max(liquidTopY + 0.05, 1.35) + progress * 1.15;
+          const spread = seed.radius * (1 + progress * 1.6);
+          const x = Math.cos(seed.angle + t * 0.4) * spread;
+          const z = Math.sin(seed.angle + t * 0.4) * spread;
+          const fade = Math.sin(progress * Math.PI);
+
+          DUMMY.position.set(x, y, z);
+          DUMMY.rotation.set(0, 0, 0);
+          DUMMY.scale.setScalar(Math.max(0.001, seed.baseScale * (0.6 + progress) * fade));
           DUMMY.updateMatrix();
           smokeRef.current.setMatrixAt(i, DUMMY.matrix);
-          continue;
         }
-
-        const seed = smokeSeeds[i];
-        const progress = (seed.phase + t * seed.speed) % 1;
-        const y = Math.max(liquidTopY + 0.05, 1.35) + progress * 1.15;
-        const spread = seed.radius * (1 + progress * 1.6);
-        const x = Math.cos(seed.angle + t * 0.4) * spread;
-        const z = Math.sin(seed.angle + t * 0.4) * spread;
-        const fade = Math.sin(progress * Math.PI);
-
-        DUMMY.position.set(x, y, z);
-        DUMMY.rotation.set(0, 0, 0);
-        DUMMY.scale.setScalar(Math.max(0.001, seed.baseScale * (0.6 + progress) * fade));
-        DUMMY.updateMatrix();
-        smokeRef.current.setMatrixAt(i, DUMMY.matrix);
+        smokeRef.current.instanceMatrix.needsUpdate = true;
       }
-      smokeRef.current.instanceMatrix.needsUpdate = true;
     }
 
     if (smokeMatRef.current) {

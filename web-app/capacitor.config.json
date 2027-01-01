@@ -1,0 +1,8 @@
+{
+  "appId": "vn.edu.labx3d",
+  "appName": "LabX 3D",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

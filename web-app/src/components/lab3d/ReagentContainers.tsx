@@ -8,14 +8,19 @@ import { distanceXZ, projectRayToCarryPlane } from './dragPlane';
 interface ReagentContainersProps {
   stagedChemicals: Chemical[];
   vesselPosition: [number, number, number];
+  vesselMouthHeight: number;
+  selectedBottleId: string | null;
+  autoPourCmd: { chemicalId: string; nonce: number } | null;
   graphicsMode: GraphicsMode;
   onPourChemical: (chemical: Chemical) => void;
   onSelectBottle: (chemical: Chemical) => void;
+  onLockOrbit: (locked: boolean) => void;
   onHoverChange: (label: string | null) => void;
   onDragChange: (kind: DragKind, label: string | null) => void;
 }
 
 const SCRATCH_HIT = new THREE.Vector3();
+const MAGNETIC_SNAP_RADIUS = 0.85;
 
 // Kệ hóa chất nâng cao phía sau bàn (y = SHELF_TOP_Y = 0.62, z = -1.16)
 // Giãn rộng khoảng cách X giữa các chai (>= 0.76 đơn vị), tách thoáng 2 bên cốc trung tâm để tuyệt đối KHÔNG chạm thân hay nhãn
@@ -156,10 +161,14 @@ interface DraggableContainerProps {
   chem: Chemical;
   slotIndex: number;
   vesselPosition: [number, number, number];
+  vesselMouthHeight: number;
+  isSelected: boolean;
+  autoPourNonce: number;
   geoms: SharedGeometries;
   graphicsMode: GraphicsMode;
   onPour: (chem: Chemical) => void;
   onSelect: (chem: Chemical) => void;
+  onLockOrbit: (locked: boolean) => void;
   onHoverChange: (label: string | null) => void;
   onDragChange: (kind: DragKind, label: string | null) => void;
 }
@@ -168,22 +177,30 @@ function DraggableContainer({
   chem,
   slotIndex,
   vesselPosition,
+  vesselMouthHeight,
+  isSelected,
+  autoPourNonce,
   geoms,
   graphicsMode,
   onPour,
   onSelect,
+  onLockOrbit,
   onHoverChange,
   onDragChange,
 }: DraggableContainerProps) {
   const { camera, gl } = useThree();
   const [hovered, setHovered] = useState(false);
   const groupRef = useRef<THREE.Group>(null);
+  const streamRef = useRef<THREE.Mesh>(null);
 
   const [homeX, homeZ] = STAGING_SLOTS[slotIndex % STAGING_SLOTS.length];
   const draggingRef = useRef(false);
   const movedDistRef = useRef(0);
   const overBeakerRef = useRef(false);
   const pourTimerRef = useRef(0);
+  const autoFlightTimeRef = useRef(-1);
+  const autoFlightPouredRef = useRef(false);
+  const lastAutoNonceRef = useRef(0);
   const targetPosRef = useRef(new THREE.Vector3(homeX, SHELF_TOP_Y, homeZ));
 
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
@@ -194,6 +211,14 @@ function DraggableContainer({
   useEffect(() => {
     targetPosRef.current.set(homeX, SHELF_TOP_Y, homeZ);
   }, [homeX, homeZ]);
+
+  useEffect(() => {
+    if (autoPourNonce > 0 && autoPourNonce !== lastAutoNonceRef.current) {
+      lastAutoNonceRef.current = autoPourNonce;
+      autoFlightTimeRef.current = 0;
+      autoFlightPouredRef.current = false;
+    }
+  }, [autoPourNonce]);
 
   useEffect(() => {
     const dom = gl.domElement;
@@ -211,18 +236,24 @@ function DraggableContainer({
           SCRATCH_HIT.x - targetPosRef.current.x,
           SCRATCH_HIT.z - targetPosRef.current.z
         );
-        const nearBeaker =
-          distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, vesselPosition[0], vesselPosition[2]) < 1.05;
+        const dist = distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, vesselPosition[0], vesselPosition[2]);
+        const nearBeaker = dist < MAGNETIC_SNAP_RADIUS;
         overBeakerRef.current = nearBeaker;
-        targetPosRef.current.set(
-          SCRATCH_HIT.x,
-          nearBeaker ? vesselPosition[1] + 1.46 : 0.85,
-          SCRATCH_HIT.z
-        );
+
+        if (nearBeaker) {
+          // Magnetic Snap: hút mượt vào miệng bình để rót chính xác
+          targetPosRef.current.set(
+            vesselPosition[0] + 0.44,
+            vesselPosition[1] + vesselMouthHeight + 0.34,
+            vesselPosition[2] + 0.06
+          );
+        } else {
+          targetPosRef.current.set(SCRATCH_HIT.x, 0.92, SCRATCH_HIT.z);
+        }
         onDragChange(
           'chemical',
           nearBeaker
-            ? `🟢 Thả ${chem.nameVi} (${chem.formula}) để RÓT VÀO BÌNH!`
+            ? `🟢 Đã hút vào miệng bình — Thả tay để RÓT ${chem.nameVi} (${chem.formula})!`
             : `🟢 Đang cầm ${chem.nameVi} (${chem.formula}) — Kéo tới vòng Xanh lá trên miệng bình`
         );
       }
@@ -231,9 +262,10 @@ function DraggableContainer({
     const handleUp = () => {
       if (!draggingRef.current) return;
       draggingRef.current = false;
+      onLockOrbit(false);
       document.body.style.cursor = 'auto';
 
-      const wasClick = movedDistRef.current < 0.14;
+      const wasClick = movedDistRef.current < 0.16;
       if (overBeakerRef.current) {
         pourTimerRef.current = 0.6;
         onPour(chem);
@@ -247,44 +279,114 @@ function DraggableContainer({
 
     window.addEventListener('pointermove', handleMove);
     window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
     return () => {
       window.removeEventListener('pointermove', handleMove);
       window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
     };
-  }, [camera, chem, gl, homeX, homeZ, onDragChange, onPour, onSelect, pointerNdc, raycaster, vesselPosition]);
+  }, [
+    camera,
+    chem,
+    gl,
+    homeX,
+    homeZ,
+    onDragChange,
+    onLockOrbit,
+    onPour,
+    onSelect,
+    pointerNdc,
+    raycaster,
+    vesselMouthHeight,
+    vesselPosition,
+  ]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    const factor = 1 - Math.exp(-10 * dt);
+    const dragFactor = 1 - Math.exp(-(draggingRef.current ? 18 : 11) * dt);
     if (pourTimerRef.current > 0) {
       pourTimerRef.current = Math.max(0, pourTimerRef.current - dt);
     }
+
     if (groupRef.current) {
+      // Auto-pour flight animation (Tap-1 Bottle -> Tap-2 Vessel or "Rót ngay")
+      if (autoFlightTimeRef.current >= 0) {
+        autoFlightTimeRef.current += dt;
+        const ft = autoFlightTimeRef.current;
+        const pourX = vesselPosition[0] + 0.48;
+        const pourY = vesselPosition[1] + vesselMouthHeight + 0.36;
+        const pourZ = vesselPosition[2] + 0.08;
+
+        let destX = homeX;
+        let destY = SHELF_TOP_Y;
+        let destZ = homeZ;
+        let destRotZ = 0;
+        let showStream = false;
+
+        if (ft < 0.42) {
+          const p = THREE.MathUtils.smoothstep(ft / 0.42, 0, 1);
+          destX = THREE.MathUtils.lerp(homeX, pourX, p);
+          destY = THREE.MathUtils.lerp(SHELF_TOP_Y, pourY, p) + Math.sin(p * Math.PI) * 0.28;
+          destZ = THREE.MathUtils.lerp(homeZ, pourZ, p);
+          destRotZ = THREE.MathUtils.lerp(0, -0.35, p);
+        } else if (ft < 0.96) {
+          destX = pourX;
+          destY = pourY;
+          destZ = pourZ;
+          destRotZ = -0.92;
+          showStream = true;
+          if (!autoFlightPouredRef.current && ft >= 0.56) {
+            autoFlightPouredRef.current = true;
+            onPour(chem);
+          }
+        } else if (ft < 1.38) {
+          const p = THREE.MathUtils.smoothstep((ft - 0.96) / 0.42, 0, 1);
+          destX = THREE.MathUtils.lerp(pourX, homeX, p);
+          destY = THREE.MathUtils.lerp(pourY, SHELF_TOP_Y, p) + Math.sin(p * Math.PI) * 0.22;
+          destZ = THREE.MathUtils.lerp(pourZ, homeZ, p);
+          destRotZ = THREE.MathUtils.lerp(-0.92, 0, p);
+        } else {
+          autoFlightTimeRef.current = -1;
+        }
+
+        groupRef.current.position.set(destX, destY, destZ);
+        groupRef.current.rotation.z = destRotZ;
+        if (streamRef.current) streamRef.current.visible = showStream;
+        return;
+      }
+
+      if (streamRef.current) {
+        streamRef.current.visible = draggingRef.current && overBeakerRef.current;
+      }
+
       const pouring = pourTimerRef.current > 0 || (draggingRef.current && overBeakerRef.current);
       const destY = draggingRef.current
         ? targetPosRef.current.y
         : pourTimerRef.current > 0
           ? SHELF_TOP_Y + 0.42
-          : hovered
-            ? SHELF_TOP_Y + 0.08
-            : SHELF_TOP_Y;
+          : isSelected
+            ? SHELF_TOP_Y + 0.16
+            : hovered
+              ? SHELF_TOP_Y + 0.08
+              : SHELF_TOP_Y;
 
-      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetPosRef.current.x, factor);
-      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, destY, factor);
-      groupRef.current.position.z = THREE.MathUtils.lerp(groupRef.current.position.z, targetPosRef.current.z, factor);
-      groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, pouring ? -0.78 : 0, factor);
+      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetPosRef.current.x, dragFactor);
+      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, destY, dragFactor);
+      groupRef.current.position.z = THREE.MathUtils.lerp(groupRef.current.position.z, targetPosRef.current.z, dragFactor);
+      groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, pouring ? -0.84 : 0, dragFactor);
     }
   });
 
   const handlePointerDown = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    onLockOrbit(true);
     draggingRef.current = true;
     movedDistRef.current = 0;
     document.body.style.cursor = 'grabbing';
-    targetPosRef.current.set(homeX, 0.85, homeZ);
+    targetPosRef.current.set(homeX, 0.92, homeZ);
     onDragChange(
       'chemical',
-      `🟢 Đã nhấc ${chem.nameVi} (${chem.formula}) — Kéo tới vòng Xanh lá trên miệng bình để rót!`
+      `🟢 Đã nhấc ${chem.nameVi} (${chem.formula}) — Kéo tới vòng Xanh lá hoặc chạm để chọn rồi chạm cốc!`
     );
   };
 
@@ -328,6 +430,18 @@ function DraggableContainer({
         }
       }}
     >
+      {/* Enlarged 1.5x invisible touch/mouse hitbox so grabbing bottles never misses */}
+      <mesh position={[0, 0.42, 0]}>
+        <cylinderGeometry args={[0.29, 0.29, 0.92, 12]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+
+      {/* Pouring liquid stream visible while tilted over vessel */}
+      <mesh ref={streamRef} visible={false} position={[-0.22, 0.52, 0]} rotation={[0, 0, 0.92]}>
+        <cylinderGeometry args={[0.022, 0.016, 0.56, 8]} />
+        <meshBasicMaterial color={chem.defaultColorHex} transparent opacity={0.78} />
+      </mesh>
+
       {/* KHUÔN 1: Chai thủy tinh nâu nhỏ giọt (Acid / AgNO3 / H2O2) */}
       {mold === 'amber_dropper' && (
         <group>
@@ -565,10 +679,10 @@ function DraggableContainer({
         </Text>
       </group>
 
-      {hovered && !draggingRef.current && (
+      {(hovered || isSelected) && !draggingRef.current && (
         <mesh position={[0, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.24, 0.29, 32]} />
-          <meshBasicMaterial color="#38bdf8" transparent opacity={0.85} />
+          <ringGeometry args={[0.24, 0.31, 28]} />
+          <meshBasicMaterial color={isSelected ? '#16a34a' : '#38bdf8'} transparent opacity={0.92} />
         </mesh>
       )}
     </group>
@@ -578,9 +692,13 @@ function DraggableContainer({
 export function ReagentContainers({
   stagedChemicals,
   vesselPosition,
+  vesselMouthHeight,
+  selectedBottleId,
+  autoPourCmd,
   graphicsMode,
   onPourChemical,
   onSelectBottle,
+  onLockOrbit,
   onHoverChange,
   onDragChange,
 }: ReagentContainersProps) {
@@ -622,10 +740,14 @@ export function ReagentContainers({
           chem={chem}
           slotIndex={idx}
           vesselPosition={vesselPosition}
+          vesselMouthHeight={vesselMouthHeight}
+          isSelected={selectedBottleId === chem.id}
+          autoPourNonce={autoPourCmd && autoPourCmd.chemicalId === chem.id ? autoPourCmd.nonce : 0}
           geoms={geoms}
           graphicsMode={graphicsMode}
           onPour={onPourChemical}
           onSelect={onSelectBottle}
+          onLockOrbit={onLockOrbit}
           onHoverChange={onHoverChange}
           onDragChange={onDragChange}
         />

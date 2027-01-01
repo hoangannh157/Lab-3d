@@ -7,11 +7,13 @@ import { distanceXZ, projectRayToCarryPlane } from './dragPlane';
 interface LitmusStripsProps {
   pH: number | null;
   litmusActive: boolean;
+  isSelected?: boolean;
   graphicsMode: GraphicsMode;
   vesselPosition: [number, number, number];
   onToggleLitmus: () => void;
   onUseDropper: () => void;
   onSelectLitmus: () => void;
+  onLockOrbit: (locked: boolean) => void;
   onHoverChange: (label: string | null) => void;
   onDragChange: (kind: DragKind, label: string | null) => void;
 }
@@ -39,11 +41,13 @@ function getStripColors(pH: number | null, active: boolean): [string, string] {
 export function LitmusStrips({
   pH,
   litmusActive,
+  isSelected = false,
   graphicsMode,
   vesselPosition,
   onToggleLitmus,
   onUseDropper,
   onSelectLitmus,
+  onLockOrbit,
   onHoverChange,
   onDragChange,
 }: LitmusStripsProps) {
@@ -80,9 +84,14 @@ export function LitmusStrips({
       raycaster.setFromCamera(pointerNdc, camera);
       if (projectRayToCarryPlane(raycaster.ray, 1.05, SCRATCH_WORLD)) {
         const nearBeaker =
-          distanceXZ(SCRATCH_WORLD.x, SCRATCH_WORLD.z, vesselPosition[0], vesselPosition[2]) < 1.05;
+          distanceXZ(SCRATCH_WORLD.x, SCRATCH_WORLD.z, vesselPosition[0], vesselPosition[2]) < 0.92;
         overBeakerRef.current = nearBeaker;
-        SCRATCH_WORLD.y = nearBeaker ? vesselPosition[1] + 1.48 : 0.88;
+        if (nearBeaker) {
+          // Magnetic snap over vessel center
+          SCRATCH_WORLD.set(vesselPosition[0], vesselPosition[1] + 1.48, vesselPosition[2]);
+        } else {
+          SCRATCH_WORLD.y = 0.88;
+        }
 
         SCRATCH_LOCAL.copy(SCRATCH_WORLD);
         trayRef.current.worldToLocal(SCRATCH_LOCAL);
@@ -117,21 +126,22 @@ export function LitmusStrips({
       const activePart = draggingPartRef.current;
       if (!activePart) return;
       draggingPartRef.current = null;
+      onLockOrbit(false);
       document.body.style.cursor = 'auto';
 
-      const wasClick = movedDistRef.current < 0.14;
+      const wasClick = movedDistRef.current < 0.16;
       if (activePart === 'dropper') {
-        if (overBeakerRef.current || wasClick) {
+        if (overBeakerRef.current) {
           onUseDropper();
+        } else if (wasClick) {
+          onSelectLitmus();
         }
-        if (wasClick) onSelectLitmus();
         dropperTargetLocalRef.current.set(-0.3, 0.1, 0.02);
       } else {
         if (overBeakerRef.current) {
           onToggleLitmus();
         } else if (wasClick) {
           onSelectLitmus();
-          onToggleLitmus();
         }
         stripTargetLocalRef.current.set(0.24, 0.068, 0.12);
       }
@@ -142,15 +152,17 @@ export function LitmusStrips({
 
     window.addEventListener('pointermove', handleMove);
     window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
     return () => {
       window.removeEventListener('pointermove', handleMove);
       window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
     };
-  }, [camera, gl, onDragChange, onSelectLitmus, onToggleLitmus, onUseDropper, pointerNdc, raycaster, vesselPosition]);
+  }, [camera, gl, onDragChange, onLockOrbit, onSelectLitmus, onToggleLitmus, onUseDropper, pointerNdc, raycaster, vesselPosition]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    const factor = 1 - Math.exp(-9.5 * dt);
+    const factor = 1 - Math.exp(-(draggingPartRef.current ? 18 : 11) * dt);
 
     const isDippedNow =
       litmusActive || (draggingPartRef.current === 'litmus' && overBeakerRef.current);
@@ -202,20 +214,22 @@ export function LitmusStrips({
 
   const handleDropperDown = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    onLockOrbit(true);
     draggingPartRef.current = 'dropper';
     movedDistRef.current = 0;
     document.body.style.cursor = 'grabbing';
     dropperTargetLocalRef.current.set(-0.3, 0.85, 0.02);
-    onDragChange('measure', '✋ Đã cầm Ống nhỏ giọt — Kéo vào vòng tím ở miệng bình!');
+    onDragChange('measure', '✋ Đã cầm Ống nhỏ giọt — Kéo vào vòng tím hoặc chạm bình để thử pH!');
   };
 
   const handleLitmusDown = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    onLockOrbit(true);
     draggingPartRef.current = 'litmus';
     movedDistRef.current = 0;
     document.body.style.cursor = 'grabbing';
     stripTargetLocalRef.current.set(0.24, 0.85, 0.12);
-    onDragChange('measure', '✋ Đã cầm Giấy quỳ tím — Kéo vào vòng tím ở miệng bình để đo pH!');
+    onDragChange('measure', '✋ Đã cầm Giấy quỳ tím — Kéo vào vòng tím hoặc chạm bình để đo pH!');
   };
 
   return (
@@ -255,7 +269,7 @@ export function LitmusStrips({
           setHoveredPart('dropper');
           if (!draggingPartRef.current) {
             document.body.style.cursor = 'grab';
-            onHoverChange('Ống nhỏ giọt — Giữ chuột cầm lên & kéo tới cốc để thử pH');
+            onHoverChange('Ống nhỏ giọt — Kéo tới cốc hoặc chạm chọn rồi chạm cốc để thử pH');
           }
         }}
         onPointerOut={() => {
@@ -266,6 +280,11 @@ export function LitmusStrips({
           }
         }}
       >
+        {/* 1.5x Invisible Hitbox for Dropper */}
+        <mesh position={[-0.1, 0.05, 0]}>
+          <boxGeometry args={[1.05, 0.24, 0.3]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
         <mesh position={[-0.38, 0.02, 0]} rotation={[0, 0, Math.PI / 2]} castShadow={graphicsMode === 'high'}>
           <capsuleGeometry args={[0.055, 0.16, 8, 16]} />
           <meshStandardMaterial color="#27272a" roughness={0.78} />
@@ -291,7 +310,7 @@ export function LitmusStrips({
           setHoveredPart('litmus');
           if (!draggingPartRef.current) {
             document.body.style.cursor = 'grab';
-            onHoverChange('Giấy quỳ tím — Giữ chuột cầm lên & nhúng vào cốc dung dịch');
+            onHoverChange('Giấy quỳ tím — Kéo nhúng vào cốc hoặc chạm chọn rồi chạm cốc');
           }
         }}
         onPointerOut={() => {
@@ -302,6 +321,11 @@ export function LitmusStrips({
           }
         }}
       >
+        {/* 1.5x Invisible Hitbox for Litmus Strips */}
+        <mesh position={[0.32, 0.1, 0.08]}>
+          <boxGeometry args={[0.52, 0.22, 0.85]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
         <group ref={strip1GroupRef} position={[0.24, 0.068, 0.12]} rotation={[0, 0.2, 0]}>
           <mesh castShadow={graphicsMode === 'high'}>
             <boxGeometry args={[0.13, 0.014, 0.62]} />
@@ -317,10 +341,10 @@ export function LitmusStrips({
         </group>
       </group>
 
-      {hoveredPart && !draggingPartRef.current && (
+      {(hoveredPart || isSelected) && !draggingPartRef.current && (
         <mesh position={[0, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.68, 0.74, 42]} />
-          <meshBasicMaterial color="#a855f7" transparent opacity={0.82} />
+          <ringGeometry args={[0.68, 0.74, 36]} />
+          <meshBasicMaterial color="#a855f7" transparent opacity={0.86} />
         </mesh>
       )}
     </group>

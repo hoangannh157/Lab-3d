@@ -61,6 +61,7 @@ interface MetalTongsProps {
   onSetInFlame: (inFlame: boolean) => void;
   onDropMetalIntoVessel: (metalId: BurnMetalId) => void;
   onSelectTongs: () => void;
+  onLockOrbit: (locked: boolean) => void;
   onHoverChange: (label: string | null) => void;
   onDragChange: (kind: DragKind, label: string | null) => void;
 }
@@ -79,6 +80,7 @@ export function MetalTongs({
   onSetInFlame,
   onDropMetalIntoVessel,
   onSelectTongs,
+  onLockOrbit,
   onHoverChange,
   onDragChange,
 }: MetalTongsProps) {
@@ -115,14 +117,16 @@ export function MetalTongs({
           SCRATCH_HIT.z - dragPosRef.current.z
         );
         const nearFlame =
-          distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, BURNER_POS[0], BURNER_POS[2]) < 0.85;
+          distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, BURNER_POS[0], BURNER_POS[2]) < 0.78;
         const nearVessel =
           distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, vesselPosition[0], vesselPosition[2]) < 0.85;
-        dragPosRef.current.set(
-          SCRATCH_HIT.x,
-          nearFlame ? 1.18 : nearVessel ? vesselPosition[1] + 1.45 : 0.72,
-          SCRATCH_HIT.z
-        );
+        if (nearFlame) {
+          dragPosRef.current.copy(TONGS_FLAME_POS);
+        } else if (nearVessel) {
+          dragPosRef.current.set(vesselPosition[0] - 0.35, vesselPosition[1] + 1.48, vesselPosition[2]);
+        } else {
+          dragPosRef.current.set(SCRATCH_HIT.x, 0.72, SCRATCH_HIT.z);
+        }
         onDragChange(
           'tongs',
           nearFlame
@@ -139,8 +143,9 @@ export function MetalTongs({
     const onUp = () => {
       if (!draggingRef.current) return;
       draggingRef.current = false;
+      onLockOrbit(false);
       document.body.style.cursor = 'auto';
-      const wasClick = movedDistRef.current < 0.14;
+      const wasClick = movedDistRef.current < 0.16;
       if (wasClick) {
         onSelectTongs();
       } else {
@@ -162,9 +167,11 @@ export function MetalTongs({
 
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
     return () => {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
     };
   }, [
     burnerOn,
@@ -173,6 +180,7 @@ export function MetalTongs({
     metalId,
     onDragChange,
     onDropMetalIntoVessel,
+    onLockOrbit,
     onSelectTongs,
     onSetInFlame,
     pointerNdc,
@@ -216,6 +224,7 @@ export function MetalTongs({
 
   const handleDown = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    onLockOrbit(true);
     draggingRef.current = true;
     movedDistRef.current = 0;
     dragPosRef.current.copy(inFlame ? TONGS_FLAME_POS : TONGS_HOME);
@@ -249,6 +258,12 @@ export function MetalTongs({
         }
       }}
     >
+      {/* Enlarged 1.5x invisible hitbox for Metal Tongs */}
+      <mesh position={[0.05, 0.04, 0]}>
+        <boxGeometry args={[1.35, 0.24, 0.34]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+
       {/* Two Brushed Stainless Tongs Arms */}
       <mesh position={[0, 0.02, 0.04]} rotation={[0, -0.08, Math.PI / 2]} castShadow={graphicsMode === 'high'}>
         <cylinderGeometry args={[0.015, 0.012, 0.92, 12]} />

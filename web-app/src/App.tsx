@@ -74,7 +74,9 @@ export function App() {
   const [activePhysicsLabId, setActivePhysicsLabId] =
     useState<PhysicsLabId>('spring_dynamometer');
   const [graphicsMode, setGraphicsMode] = useState<GraphicsMode>(() =>
-    typeof window !== 'undefined' && window.innerWidth < 768 ? 'low' : 'high'
+    typeof window !== 'undefined' && (window.innerWidth < 768 || window.innerHeight < 520)
+      ? 'low'
+      : 'high'
   );
 
   // LabX Arena live match state
@@ -409,7 +411,8 @@ export function App() {
     });
     const chem = catalog.find((c) => c.id === chemicalId);
     if (chem) {
-      showToast(`✋ Đã đặt lọ 3D ${chem.nameVi} (${chem.formula}) lên kệ — cầm kéo hoặc bấm chọn để rót!`);
+      setBenchSelection({ kind: 'bottle', chemical: chem });
+      showToast(`✋ Đã đặt lọ 3D ${chem.nameVi} (${chem.formula}) lên kệ — kéo vào cốc hoặc chạm cốc để rót ngay!`);
     }
   };
 
@@ -1131,7 +1134,14 @@ export function App() {
           onSelectTongsMetal={(m) => setTongsMetal(m)}
           onSetTongsInFlame={handleSetTongsInFlame}
           onDropMetalIntoVessel={handleDropMetalIntoVessel}
-          onPourBottle={handlePourStagedChemical}
+          onPourBottle={(chem) => {
+            if (stagedIds.includes(chem.id)) {
+              sceneRef.current?.triggerBottlePour(chem.id);
+            } else {
+              handlePourStagedChemical(chem);
+            }
+            setBenchSelection(null);
+          }}
           onUnstageBottle={unstageChemicalFromBench}
           onClose={() => setBenchSelection(null)}
         />

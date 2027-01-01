@@ -8,6 +8,7 @@ interface TestTubeRackProps {
   graphicsMode: GraphicsMode;
   vesselPosition: [number, number, number];
   onPickTube: (chemicalId: string, label: string) => void;
+  onLockOrbit: (locked: boolean) => void;
   onHoverChange: (label: string | null) => void;
   onDragChange: (kind: DragKind, label: string | null) => void;
 }
@@ -76,6 +77,7 @@ interface InteractiveTubeProps {
   graphicsMode: GraphicsMode;
   vesselPosition: [number, number, number];
   onPick: () => void;
+  onLockOrbit: (locked: boolean) => void;
   onHoverChange: (label: string | null) => void;
   onDragChange: (kind: DragKind, label: string | null) => void;
 }
@@ -89,6 +91,7 @@ function InteractiveTube({
   graphicsMode,
   vesselPosition,
   onPick,
+  onLockOrbit,
   onHoverChange,
   onDragChange,
 }: InteractiveTubeProps) {
@@ -118,9 +121,13 @@ function InteractiveTube({
       raycaster.setFromCamera(pointerNdc, camera);
       if (projectRayToCarryPlane(raycaster.ray, 1.15, SCRATCH_WORLD)) {
         const nearBeaker =
-          distanceXZ(SCRATCH_WORLD.x, SCRATCH_WORLD.z, vesselPosition[0], vesselPosition[2]) < 1.05;
+          distanceXZ(SCRATCH_WORLD.x, SCRATCH_WORLD.z, vesselPosition[0], vesselPosition[2]) < 0.85;
         overBeakerRef.current = nearBeaker;
-        SCRATCH_WORLD.y = nearBeaker ? vesselPosition[1] + 1.52 : 0.96;
+        if (nearBeaker) {
+          SCRATCH_WORLD.set(vesselPosition[0] + 0.35, vesselPosition[1] + 1.56, vesselPosition[2]);
+        } else {
+          SCRATCH_WORLD.y = 0.96;
+        }
 
         // Convert desired world carry position into the rack group's local coordinates
         SCRATCH_LOCAL.copy(SCRATCH_WORLD);
@@ -144,9 +151,10 @@ function InteractiveTube({
     const handleUp = () => {
       if (!draggingRef.current) return;
       draggingRef.current = false;
+      onLockOrbit(false);
       document.body.style.cursor = 'auto';
 
-      const wasClick = movedDistRef.current < 0.14;
+      const wasClick = movedDistRef.current < 0.16;
       if (overBeakerRef.current || wasClick) {
         pourTimerRef.current = 0.55;
         onPick();
@@ -158,15 +166,17 @@ function InteractiveTube({
 
     window.addEventListener('pointermove', handleMove);
     window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
     return () => {
       window.removeEventListener('pointermove', handleMove);
       window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
     };
-  }, [camera, gl, homeX, onDragChange, onPick, pointerNdc, rackRef, raycaster, spec.label, vesselPosition]);
+  }, [camera, gl, homeX, onDragChange, onLockOrbit, onPick, pointerNdc, rackRef, raycaster, spec.label, vesselPosition]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    const factor = 1 - Math.exp(-11 * dt);
+    const factor = 1 - Math.exp(-(draggingRef.current ? 18 : 11) * dt);
     if (pourTimerRef.current > 0) {
       pourTimerRef.current = Math.max(0, pourTimerRef.current - dt);
     }
@@ -195,6 +205,7 @@ function InteractiveTube({
 
   const handlePointerDown = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    onLockOrbit(true);
     draggingRef.current = true;
     movedDistRef.current = 0;
     document.body.style.cursor = 'grabbing';
@@ -226,6 +237,11 @@ function InteractiveTube({
         }
       }}
     >
+      {/* 1.4x invisible tube hitbox */}
+      <mesh position={[0, 0.52, 0]}>
+        <cylinderGeometry args={[0.13, 0.13, 1.08, 10]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
       <mesh geometry={liquidGeom} scale={[1, spec.level, 1]} renderOrder={1}>
         <meshStandardMaterial
           color={spec.color}
@@ -235,17 +251,29 @@ function InteractiveTube({
         />
       </mesh>
       <mesh geometry={tubeGeom} castShadow={false} renderOrder={2}>
-        <meshPhysicalMaterial
-          color={hovered ? '#bae6fd' : '#f0f9ff'}
-          transparent
-          opacity={hovered ? 0.28 : 0.18}
-          roughness={0.04}
-          metalness={0.05}
-          clearcoat={graphicsMode === 'high' ? 1 : 0.35}
-          clearcoatRoughness={0.04}
-          depthWrite={false}
-          side={THREE.FrontSide}
-        />
+        {graphicsMode === 'high' ? (
+          <meshPhysicalMaterial
+            color={hovered ? '#bae6fd' : '#f0f9ff'}
+            transparent
+            opacity={hovered ? 0.28 : 0.18}
+            roughness={0.04}
+            metalness={0.05}
+            clearcoat={1}
+            clearcoatRoughness={0.04}
+            depthWrite={false}
+            side={THREE.FrontSide}
+          />
+        ) : (
+          <meshStandardMaterial
+            color={hovered ? '#bae6fd' : '#f0f9ff'}
+            transparent
+            opacity={hovered ? 0.3 : 0.2}
+            roughness={0.08}
+            metalness={0.06}
+            depthWrite={false}
+            side={THREE.FrontSide}
+          />
+        )}
       </mesh>
     </group>
   );
@@ -255,6 +283,7 @@ export function TestTubeRack({
   graphicsMode,
   vesselPosition,
   onPickTube,
+  onLockOrbit,
   onHoverChange,
   onDragChange,
 }: TestTubeRackProps) {
@@ -296,6 +325,7 @@ export function TestTubeRack({
           graphicsMode={graphicsMode}
           vesselPosition={vesselPosition}
           onPick={() => onPickTube(spec.chemicalId, spec.label)}
+          onLockOrbit={onLockOrbit}
           onHoverChange={onHoverChange}
           onDragChange={onDragChange}
         />

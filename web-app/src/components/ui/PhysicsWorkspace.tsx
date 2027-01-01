@@ -87,10 +87,14 @@ export function PhysicsWorkspace({
   const sessionStartRef = useRef<number>(Date.now());
   const [hoverLabel, setHoverLabel] = useState<string | null>(null);
   const [leftCollapsed, setLeftCollapsed] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+    typeof window !== 'undefined'
+      ? window.innerWidth < 1024 || window.innerHeight < 520
+      : false
   );
   const [rightCollapsed, setRightCollapsed] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+    typeof window !== 'undefined'
+      ? window.innerWidth < 1024 || window.innerHeight < 520
+      : false
   );
 
   // Lab 1 (KHTN 6): Spring Dynamometer
@@ -557,7 +561,7 @@ export function PhysicsWorkspace({
         <button
           type="button"
           onClick={() => setLeftCollapsed(false)}
-          className="absolute left-3 top-3 z-20 flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/94 px-3 py-2 text-xs font-bold text-slate-900 shadow-md backdrop-blur-md hover:bg-slate-100 cursor-pointer"
+          className="absolute left-3 top-3 z-20 flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/94 px-3 py-2 text-xs font-bold text-slate-900 shadow-md backdrop-blur-md hover:bg-slate-100 cursor-pointer [@media(max-height:520px)]:left-2 [@media(max-height:520px)]:top-2 [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1.5 [@media(max-height:520px)]:text-[11px]"
           title="Mở bảng điều khiển thí nghiệm"
         >
           <PanelLeftOpen className="h-4 w-4 text-amber-400" />
@@ -1379,8 +1383,8 @@ export function PhysicsWorkspace({
       </aside>
       )}
 
-      {/* BOTTOM HOVER / CONTEXTUAL PER-LAB HINT PILL */}
-      <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 max-w-[92vw] -translate-x-1/2">
+      {/* BOTTOM HOVER / CONTEXTUAL PER-LAB HINT PILL (hidden on short landscape phone < 520px) */}
+      <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 max-w-[92vw] -translate-x-1/2 [@media(max-height:520px)]:hidden">
         <div
           title={hoverLabel || contextualHint[activeLabId]}
           className="truncate rounded-full border border-slate-200 bg-white px-3.5 py-1 text-[11px] text-slate-900 shadow-lg backdrop-blur-md"

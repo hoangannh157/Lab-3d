@@ -136,6 +136,8 @@ export type DragKind =
 export type BenchSelection =
   | { kind: 'vessel' }
   | { kind: 'burner' }
+  | { kind: 'match' }
+  | { kind: 'cap' }
   | { kind: 'tongs' }
   | { kind: 'thermometer' }
   | { kind: 'litmus' }

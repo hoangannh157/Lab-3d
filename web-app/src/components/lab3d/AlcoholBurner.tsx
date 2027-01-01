@@ -7,9 +7,14 @@ import { BURNER_POS, distanceXZ, projectRayToCarryPlane } from './dragPlane';
 interface AlcoholBurnerProps {
   burnerOn: boolean;
   graphicsMode: GraphicsMode;
+  selectedKind: 'burner' | 'match' | 'cap' | null;
+  expectingBurnerTap?: boolean;
   onIgniteBurner: () => void;
   onSnuffBurner: () => void;
-  onSelectBurner: () => void;
+  onTapBurner: () => void;
+  onSelectMatch: () => void;
+  onSelectCap: () => void;
+  onLockOrbit: (locked: boolean) => void;
   onHoverChange: (label: string | null) => void;
   onDragChange: (kind: DragKind, label: string | null) => void;
 }
@@ -42,9 +47,14 @@ const SCRATCH_WORLD = new THREE.Vector3();
 export function AlcoholBurner({
   burnerOn,
   graphicsMode,
+  selectedKind,
+  expectingBurnerTap = false,
   onIgniteBurner,
   onSnuffBurner,
-  onSelectBurner,
+  onTapBurner,
+  onSelectMatch,
+  onSelectCap,
+  onLockOrbit,
   onHoverChange,
   onDragChange,
 }: AlcoholBurnerProps) {
@@ -85,17 +95,22 @@ export function AlcoholBurner({
           lx - dragLocalPosRef.current.x,
           lz - dragLocalPosRef.current.z
         );
-        const nearWick = distanceXZ(SCRATCH_WORLD.x, SCRATCH_WORLD.z, BURNER_POS[0], BURNER_POS[2]) < 0.72;
+        const nearWick = distanceXZ(SCRATCH_WORLD.x, SCRATCH_WORLD.z, BURNER_POS[0], BURNER_POS[2]) < 0.78;
         overBurnerRef.current = nearWick;
-        dragLocalPosRef.current.set(lx, nearWick ? 0.74 : 0.45, lz);
+        if (nearWick) {
+          // Magnetic snap directly over wick
+          dragLocalPosRef.current.set(0, 0.74, 0);
+        } else {
+          dragLocalPosRef.current.set(lx, 0.45, lz);
+        }
         onDragChange(
           item,
           item === 'match'
             ? nearWick
-              ? '🔥 Thả Que diêm để CHÂM LỬA đèn cồn!'
+              ? '🔥 Đã hút vào bấc — Thả Que diêm để CHÂM LỬA đèn cồn!'
               : '🔥 Kéo Que diêm vào bấc đèn cồn (vòng Đỏ) để châm lửa'
             : nearWick
-              ? '🛑 Thả Nắp thủy tinh để ĐẬY NẮP TẮT LỬA an toàn!'
+              ? '🛑 Đã hút vào ngọn lửa — Thả Nắp thủy tinh để ĐẬY NẮP TẮT LỬA!'
               : '🛑 Kéo Nắp thủy tinh úp lên ngọn lửa (vòng Đỏ) để tắt lửa'
         );
       }
@@ -105,13 +120,21 @@ export function AlcoholBurner({
       const item = dragItemRef.current;
       if (!item) return;
       dragItemRef.current = null;
+      onLockOrbit(false);
       document.body.style.cursor = 'auto';
-      const wasClick = movedDistRef.current < 0.14;
-      if (overBurnerRef.current || wasClick) {
+      const wasClick = movedDistRef.current < 0.16;
+      if (overBurnerRef.current) {
         if (item === 'match') {
           onIgniteBurner();
         } else {
           onSnuffBurner();
+        }
+      } else if (wasClick) {
+        // Chạm 1 lần vào Que diêm / Nắp đậy -> chọn nó (hiện vòng Đỏ trên bấc/lửa) để Chạm 2 thực hiện
+        if (item === 'match') {
+          onSelectMatch();
+        } else {
+          onSelectCap();
         }
       }
       overBurnerRef.current = false;
@@ -120,15 +143,28 @@ export function AlcoholBurner({
 
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
     return () => {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
     };
-  }, [camera, gl, onDragChange, onIgniteBurner, onSnuffBurner, pointerNdc, raycaster]);
+  }, [
+    camera,
+    gl,
+    onDragChange,
+    onIgniteBurner,
+    onLockOrbit,
+    onSelectCap,
+    onSelectMatch,
+    onSnuffBurner,
+    pointerNdc,
+    raycaster,
+  ]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
-    const lerpK = 1 - Math.exp(-10 * dt);
+    const lerpK = 1 - Math.exp(-(dragItemRef.current ? 18 : 11) * dt);
 
     // Animate glass snuffer cap: sits on burner collar when off (snuffed), rests beside lamp when on
     if (capGroupRef.current) {
@@ -139,6 +175,9 @@ export function AlcoholBurner({
             ? CAP_REST_LOCAL
             : CAP_SNUFF_LOCAL;
       capGroupRef.current.position.lerp(targetCap, lerpK);
+      if (selectedKind === 'cap' && !dragItemRef.current) {
+        capGroupRef.current.position.y += Math.sin(state.clock.elapsedTime * 5) * 0.01 + 0.04;
+      }
     }
 
     // Animate matchstick
@@ -146,6 +185,9 @@ export function AlcoholBurner({
       const targetMatch =
         dragItemRef.current === 'match' ? dragLocalPosRef.current : MATCH_REST_LOCAL;
       matchGroupRef.current.position.lerp(targetMatch, lerpK);
+      if (selectedKind === 'match' && !dragItemRef.current) {
+        matchGroupRef.current.position.y += Math.sin(state.clock.elapsedTime * 5) * 0.01 + 0.05;
+      }
     }
 
     if (!burnerOn) return;
@@ -169,21 +211,25 @@ export function AlcoholBurner({
 
   const startDragCap = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    onLockOrbit(true);
     dragItemRef.current = 'cap';
     movedDistRef.current = 0;
     dragLocalPosRef.current.copy(burnerOn ? CAP_REST_LOCAL : CAP_SNUFF_LOCAL);
     document.body.style.cursor = 'grabbing';
-    onDragChange('cap', '🛑 Đang cầm Nắp đậy thủy tinh — Úp lên bấc đèn để tắt lửa an toàn!');
+    onDragChange('cap', '🛑 Đang cầm Nắp đậy thủy tinh — Úp lên bấc đèn hoặc chạm để chọn rồi chạm lửa!');
   };
 
   const startDragMatch = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    onLockOrbit(true);
     dragItemRef.current = 'match';
     movedDistRef.current = 0;
     dragLocalPosRef.current.copy(MATCH_REST_LOCAL);
     document.body.style.cursor = 'grabbing';
-    onDragChange('match', '🔥 Đang cầm Que diêm — Kéo vào bấc đèn cồn để châm lửa!');
+    onDragChange('match', '🔥 Đang cầm Que diêm — Kéo vào bấc đèn cồn hoặc chạm để chọn rồi chạm bấc!');
   };
+
+  const isHigh = graphicsMode === 'high';
 
   return (
     <group position={BURNER_POS}>
@@ -191,16 +237,18 @@ export function AlcoholBurner({
       <group
         onClick={(e) => {
           e.stopPropagation();
-          onSelectBurner();
+          onTapBurner();
         }}
         onPointerOver={(e) => {
           e.stopPropagation();
           setHovered('burner');
           document.body.style.cursor = 'pointer';
           onHoverChange(
-            burnerOn
-              ? 'Trạm Đun Đèn cồn (Đang cháy) — Bấm để mở nút [Đậy nắp tắt lửa] hoặc kéo nắp thủy tinh vào'
-              : 'Trạm Đun Đèn cồn (Đang tắt) — Bấm để mở nút [Châm lửa] hoặc kéo Que diêm vào bấc'
+            expectingBurnerTap
+              ? 'Bấm ngay vào Kiềng / Đèn cồn để thực hiện!'
+              : burnerOn
+                ? 'Trạm Đun Đèn cồn (Đang cháy) — Bấm để mở nút [Đậy nắp tắt lửa] hoặc kéo nắp thủy tinh vào'
+                : 'Trạm Đun Đèn cồn (Đang tắt) — Bấm để mở nút [Châm lửa] hoặc kéo Que diêm vào bấc'
           );
         }}
         onPointerOut={() => {
@@ -209,6 +257,11 @@ export function AlcoholBurner({
           onHoverChange(null);
         }}
       >
+        {/* Enlarged 1.4x invisible burner/tripod hitbox for reliable tap-2 targeting */}
+        <mesh position={[0, 0.56, 0]}>
+          <cylinderGeometry args={[0.62, 0.62, 1.18, 12]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
         {/* 3-Legged Metal Tripod Stand + Wire Gauze */}
         <mesh position={[0, 0.87, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow={graphicsMode === 'high'}>
           <torusGeometry args={[0.43, 0.024, 10, 32]} />
@@ -252,17 +305,29 @@ export function AlcoholBurner({
 
         {/* Crystal-Clear Glass Burner Body (NO MeshTransmissionMaterial, NO castShadow!) */}
         <mesh geometry={bodyGeom} renderOrder={2}>
-          <meshPhysicalMaterial
-            color="#f4faff"
-            transparent
-            opacity={0.18}
-            roughness={0.04}
-            metalness={0.05}
-            clearcoat={1}
-            clearcoatRoughness={0.04}
-            depthWrite={false}
-            side={THREE.FrontSide}
-          />
+          {isHigh ? (
+            <meshPhysicalMaterial
+              color="#f4faff"
+              transparent
+              opacity={0.18}
+              roughness={0.04}
+              metalness={0.05}
+              clearcoat={1}
+              clearcoatRoughness={0.04}
+              depthWrite={false}
+              side={THREE.FrontSide}
+            />
+          ) : (
+            <meshStandardMaterial
+              color="#f4faff"
+              transparent
+              opacity={0.22}
+              roughness={0.08}
+              metalness={0.06}
+              depthWrite={false}
+              side={THREE.FrontSide}
+            />
+          )}
         </mesh>
 
         {/* Brass Collar */}
@@ -316,7 +381,7 @@ export function AlcoholBurner({
         )}
       </group>
 
-      {/* Removable Glass Snuffer Cap (Nắp đậy thủy tinh rời — kéo úp hoặc bấm để tắt lửa an toàn) */}
+      {/* Removable Glass Snuffer Cap (Nắp đậy thủy tinh rời — kéo úp hoặc chạm 2 bước) */}
       <group
         ref={capGroupRef}
         position={[CAP_SNUFF_LOCAL.x, CAP_SNUFF_LOCAL.y, CAP_SNUFF_LOCAL.z]}
@@ -325,7 +390,7 @@ export function AlcoholBurner({
           e.stopPropagation();
           setHovered('cap');
           document.body.style.cursor = 'grab';
-          onHoverChange('Nắp đậy thủy tinh — Kéo úp lên đèn cồn hoặc bấm để tắt lửa an toàn (không thổi bằng miệng!)');
+          onHoverChange('Nắp đậy thủy tinh — Kéo úp lên đèn cồn hoặc chạm chọn rồi chạm lửa để tắt an toàn!');
         }}
         onPointerOut={() => {
           setHovered(null);
@@ -333,14 +398,18 @@ export function AlcoholBurner({
           onHoverChange(null);
         }}
       >
+        {/* 1.6x Invisible Hitbox for Snuffer Cap */}
+        <mesh position={[0, 0.14, 0]}>
+          <cylinderGeometry args={[0.22, 0.22, 0.36, 10]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
         <mesh position={[0, 0.1, 0]} renderOrder={3}>
           <cylinderGeometry args={[0.105, 0.125, 0.18, 22]} />
-          <meshPhysicalMaterial
-            color="#e0f2fe"
+          <meshStandardMaterial
+            color={selectedKind === 'cap' ? '#fecaca' : '#e0f2fe'}
             transparent
-            opacity={0.34}
-            roughness={0.05}
-            clearcoat={1}
+            opacity={0.42}
+            roughness={0.08}
             depthWrite={false}
           />
         </mesh>
@@ -348,9 +417,15 @@ export function AlcoholBurner({
           <sphereGeometry args={[0.042, 14, 14]} />
           <meshStandardMaterial color="#94a3b8" metalness={0.75} roughness={0.25} />
         </mesh>
+        {selectedKind === 'cap' && (
+          <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[0.16, 0.21, 24]} />
+            <meshBasicMaterial color="#ef4444" transparent opacity={0.92} />
+          </mesh>
+        )}
       </group>
 
-      {/* Interactive Matchstick (Que diêm đặt cạnh đèn — kéo hoặc bấm để châm lửa) */}
+      {/* Interactive Matchstick (Que diêm đặt cạnh đèn — kéo hoặc chạm 2 bước để châm lửa) */}
       <group
         ref={matchGroupRef}
         position={[MATCH_REST_LOCAL.x, MATCH_REST_LOCAL.y, MATCH_REST_LOCAL.z]}
@@ -360,7 +435,7 @@ export function AlcoholBurner({
           e.stopPropagation();
           setHovered('match');
           document.body.style.cursor = 'grab';
-          onHoverChange('Que diêm — Kéo vào bấc đèn cồn hoặc bấm để châm lửa');
+          onHoverChange('Que diêm — Kéo vào bấc đèn cồn hoặc chạm chọn rồi chạm bấc để châm lửa');
         }}
         onPointerOut={() => {
           setHovered(null);
@@ -368,14 +443,25 @@ export function AlcoholBurner({
           onHoverChange(null);
         }}
       >
-        <mesh rotation={[0, 0, Math.PI / 2]} castShadow={graphicsMode === 'high'}>
+        {/* 1.6x Invisible Hitbox for Matchstick */}
+        <mesh position={[-0.02, 0.04, 0]}>
+          <boxGeometry args={[0.56, 0.24, 0.28]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+        <mesh rotation={[0, 0, Math.PI / 2]} castShadow={isHigh}>
           <cylinderGeometry args={[0.014, 0.014, 0.36, 10]} />
           <meshStandardMaterial color="#e5c08b" roughness={0.8} />
         </mesh>
         <mesh position={[-0.19, 0, 0]}>
-          <sphereGeometry args={[0.026, 12, 12]} />
-          <meshStandardMaterial color="#dc2626" emissive="#991b1b" emissiveIntensity={0.4} roughness={0.5} />
+          <sphereGeometry args={[0.028, 12, 12]} />
+          <meshStandardMaterial color="#dc2626" emissive="#991b1b" emissiveIntensity={selectedKind === 'match' ? 1.4 : 0.4} roughness={0.5} />
         </mesh>
+        {selectedKind === 'match' && (
+          <mesh position={[-0.02, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[0.2, 0.25, 24]} />
+            <meshBasicMaterial color="#ef4444" transparent opacity={0.92} />
+          </mesh>
+        )}
       </group>
 
       {hovered === 'burner' && (

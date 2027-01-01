@@ -78,7 +78,7 @@ export function QuickActionBar({
   return (
     <div
       data-testid="quick-action-bar"
-      className="pointer-events-auto absolute bottom-[92px] left-1/2 z-30 flex max-w-[92vw] -translate-x-1/2 flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md"
+      className="pointer-events-auto absolute bottom-[92px] left-1/2 z-30 flex max-w-[92vw] -translate-x-1/2 flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md [@media(max-height:520px)]:bottom-[54px] [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1.5 [@media(max-height:520px)]:text-[11px]"
     >
       {/* 1. Vessel Actions */}
       {selection.kind === 'vessel' && (
@@ -125,12 +125,16 @@ export function QuickActionBar({
         </>
       )}
 
-      {/* 2. Alcohol Burner Actions */}
-      {selection.kind === 'burner' && (
+      {/* 2. Alcohol Burner / Match / Snuffer Cap Actions */}
+      {(selection.kind === 'burner' || selection.kind === 'match' || selection.kind === 'cap') && (
         <>
           <span className="mr-1 flex items-center gap-1.5 font-bold text-orange-700">
             <Flame className="h-3.5 w-3.5" />
-            Đèn cồn &amp; Kiềng 3 chân
+            {selection.kind === 'match'
+              ? 'Que diêm — Chạm bấc đèn để châm lửa'
+              : selection.kind === 'cap'
+                ? 'Nắp đậy thủy tinh — Chạm ngọn lửa để tắt'
+                : 'Đèn cồn & Kiềng 3 chân'}
           </span>
           {!burnerOn ? (
             <button
@@ -269,14 +273,14 @@ export function QuickActionBar({
       {selection.kind === 'bottle' && selectedBottle && (
         <>
           <span className="mr-1 font-bold text-emerald-800">
-            Lọ {selectedBottle.formula} ({selectedBottle.nameVi.replace(/\s+\([^)]*\)\s*$/, '')})
+            Đã chọn {selectedBottle.formula} — Chạm cốc để rót!
           </span>
           <button
             type="button"
             onClick={() => onPourBottle(selectedBottle)}
             className="flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 font-semibold text-white hover:bg-emerald-700 cursor-pointer"
           >
-            Rót vào bình
+            Rót ngay
           </button>
           <button
             type="button"

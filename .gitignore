@@ -18,14 +18,22 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Data Pipeline Caches & Raw PDF Scans
-data-pipeline/cache/
-data-pipeline/raw_sgk/*.pdf
+# Local docs, reports, recordings, APK releases & build artifacts (giữ nguyên trên máy, không đẩy lên GitHub)
+*.md
+docs/
+recordings/
+releases/
+data-pipeline/
+render.yaml
+web-app/android/
+web-app/benchmarks/
+/*.py
+
+# Browser bench profiles & Vercel local state
 .chrome-bench-profile*/
 **/.chrome-bench-profile*/
 web-app/.vercel/
 .vercel/
-releases/*.apk
 
 # OS / IDE
 .DS_Store

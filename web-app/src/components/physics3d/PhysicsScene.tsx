@@ -140,10 +140,10 @@ export const PhysicsScene = forwardRef<PhysicsSceneHandle, PhysicsSceneProps>(
     return (
       <Canvas
         shadows={isHigh}
-        dpr={isHigh ? [1.5, 2] : [1.25, 1.5]}
+        dpr={isHigh ? [1.5, 2] : 1}
         camera={{ position: DEFAULT_CAM_POS, fov: 40, near: 0.1, far: 50 }}
         gl={{
-          antialias: true,
+          antialias: isHigh,
           preserveDrawingBuffer: true,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
@@ -154,11 +154,11 @@ export const PhysicsScene = forwardRef<PhysicsSceneHandle, PhysicsSceneProps>(
         <color attach="background" args={['#e8f0f7']} />
         <fog attach="fog" args={['#e8f0f7', 18, 34]} />
 
-        <hemisphereLight args={['#ffffff', '#cbd5e1', isHigh ? 0.88 : 1.15]} />
+        <hemisphereLight args={['#ffffff', '#cbd5e1', isHigh ? 0.88 : 1.32]} />
         {/* 3-Point Studio Lighting: Warm Key + Cool Fill + Crisp Rim */}
         <directionalLight
           position={[4.5, 6.5, 4.8]}
-          intensity={isHigh ? 1.55 : 1.3}
+          intensity={isHigh ? 1.55 : 1.42}
           color="#fff6e5"
           castShadow={isHigh}
           shadow-mapSize-width={1024}
@@ -172,41 +172,45 @@ export const PhysicsScene = forwardRef<PhysicsSceneHandle, PhysicsSceneProps>(
           shadow-bias={-0.0005}
         />
         <directionalLight position={[-4.2, 3.4, 2.2]} intensity={0.55} color="#cfe8ff" />
-        <directionalLight position={[0.4, 4.5, -4.4]} intensity={isHigh ? 0.95 : 0.45} color="#e0f2fe" />
+        {isHigh && (
+          <directionalLight position={[0.4, 4.5, -4.4]} intensity={0.95} color="#e0f2fe" />
+        )}
 
-        <Environment resolution={256}>
-          <Lightformer
-            form="rect"
-            intensity={2.4}
-            color="#ffffff"
-            position={[0, 5.4, 2.2]}
-            rotation={[Math.PI / 2, 0, 0]}
-            scale={[9, 4.5, 1]}
-          />
-          <Lightformer
-            form="rect"
-            intensity={1.65}
-            color="#e0f2fe"
-            position={[-5.2, 2.5, 1.2]}
-            rotation={[0, Math.PI / 2, 0]}
-            scale={[6, 3.2, 1]}
-          />
-          <Lightformer
-            form="rect"
-            intensity={1.45}
-            color="#fef3c7"
-            position={[5.2, 2.5, 1.8]}
-            rotation={[0, -Math.PI / 2, 0]}
-            scale={[6, 3.2, 1]}
-          />
-          <Lightformer
-            form="ring"
-            intensity={1.3}
-            color="#ffffff"
-            position={[0, 3.8, -4.6]}
-            scale={[4, 4, 1]}
-          />
-        </Environment>
+        {isHigh && (
+          <Environment resolution={128} frames={1}>
+            <Lightformer
+              form="rect"
+              intensity={2.4}
+              color="#ffffff"
+              position={[0, 5.4, 2.2]}
+              rotation={[Math.PI / 2, 0, 0]}
+              scale={[9, 4.5, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.65}
+              color="#e0f2fe"
+              position={[-5.2, 2.5, 1.2]}
+              rotation={[0, Math.PI / 2, 0]}
+              scale={[6, 3.2, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.45}
+              color="#fef3c7"
+              position={[5.2, 2.5, 1.8]}
+              rotation={[0, -Math.PI / 2, 0]}
+              scale={[6, 3.2, 1]}
+            />
+            <Lightformer
+              form="ring"
+              intensity={1.3}
+              color="#ffffff"
+              position={[0, 3.8, -4.6]}
+              scale={[4, 4, 1]}
+            />
+          </Environment>
+        )}
 
         <LabRoom3D graphicsMode={props.graphicsMode} variant="physics" />
         <LabCameraSync activeLabId={props.activeLabId} controlsRef={controlsRef} />
@@ -275,6 +279,7 @@ export const PhysicsScene = forwardRef<PhysicsSceneHandle, PhysicsSceneProps>(
 
         {isHigh && (
           <ContactShadows
+            frames={1}
             position={[0, 0.005, 0.1]}
             opacity={0.28}
             scale={11.5}

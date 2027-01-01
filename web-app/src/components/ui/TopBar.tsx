@@ -82,9 +82,9 @@ export function TopBar({
   return (
     <header className="z-30 shrink-0 select-none bg-white/95 backdrop-blur-md">
       {/* Row 1: Daylight Academic Brand + 4 Official Navigation Tabs + Graphics/Status */}
-      <div className="flex min-h-12 items-center justify-between gap-2 border-b border-slate-200 px-2.5 py-1.5 sm:px-4 sm:py-0">
-        <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-initial sm:gap-3.5">
-          <div className="hidden items-center gap-2 sm:flex">
+      <div className="flex min-h-12 items-center justify-between gap-2 border-b border-slate-200 px-2.5 py-1.5 sm:px-4 sm:py-0 [@media(max-height:520px)]:min-h-10 [@media(max-height:520px)]:h-10 [@media(max-height:520px)]:py-0 [@media(max-height:520px)]:px-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-initial sm:gap-3.5 [@media(max-height:520px)]:gap-1.5">
+          <div className="hidden items-center gap-2 sm:flex [@media(max-height:520px)]:hidden">
             <div
               className={`flex h-8 w-8 items-center justify-center rounded-xl border ${
                 subjectMode === 'chemistry'
@@ -118,7 +118,7 @@ export function TopBar({
             <button
               type="button"
               onClick={() => onChangeSubjectMode('chemistry')}
-              className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer sm:px-3 sm:text-xs ${
+              className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer sm:px-3 sm:text-xs [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
                 subjectMode === 'chemistry'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-700 hover:bg-white hover:text-slate-900'
@@ -131,7 +131,7 @@ export function TopBar({
             <button
               type="button"
               onClick={() => onChangeSubjectMode('physics')}
-              className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer sm:px-3 sm:text-xs ${
+              className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer sm:px-3 sm:text-xs [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
                 subjectMode === 'physics'
                   ? 'bg-orange-600 text-white shadow-sm'
                   : 'text-slate-700 hover:bg-white hover:text-slate-900'
@@ -144,7 +144,7 @@ export function TopBar({
             <button
               type="button"
               onClick={() => onChangeSubjectMode('real_world')}
-              className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer sm:px-3 sm:text-xs ${
+              className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer sm:px-3 sm:text-xs [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
                 subjectMode === 'real_world'
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-700 hover:bg-white hover:text-emerald-700'
@@ -157,15 +157,15 @@ export function TopBar({
             <button
               type="button"
               onClick={() => onChangeSubjectMode('arena')}
-              className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer sm:px-3 sm:text-xs ${
+              className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer sm:px-3 sm:text-xs [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
                 subjectMode === 'arena'
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-slate-700 hover:bg-white hover:text-indigo-700'
               }`}
             >
               <Trophy className="h-3.5 w-3.5 shrink-0" />
-              <span className="hidden sm:inline">Đấu trường Arena</span>
-              <span className="sm:hidden">Arena</span>
+              <span className="hidden sm:inline [@media(max-height:520px)]:hidden">Đấu trường Arena</span>
+              <span className="sm:hidden [@media(max-height:520px)]:inline">Arena</span>
               {activeArenaRoomCode && (
                 <span className="rounded bg-white/20 px-1.5 py-0.2 font-mono text-[10px] text-white">
                   {activeArenaRoomCode}
@@ -173,6 +173,39 @@ export function TopBar({
               )}
             </button>
           </div>
+
+          {/* Inline compact sub-selector ONLY on short landscape phones (max-height: 520px) so TopBar stays 1 slim row */}
+          {is3DCanvasActive && (
+            <div className="hidden items-center [@media(max-height:520px)]:flex">
+              {subjectMode === 'chemistry' ? (
+                <select
+                  aria-label="Chế độ Hóa học"
+                  value={activeTab}
+                  onChange={(e) => onChangeTab(e.target.value as WorkspaceTab)}
+                  className="h-7 rounded-lg border border-blue-200 bg-blue-50/90 px-2 text-[11px] font-bold text-blue-800 outline-none cursor-pointer"
+                >
+                  {MODE_TABS.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.label}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <select
+                  aria-label="Chọn bài Vật lí"
+                  value={activePhysicsLabId}
+                  onChange={(e) => onSelectPhysicsLab(e.target.value as PhysicsLabId)}
+                  className="h-7 rounded-lg border border-orange-200 bg-orange-50/90 px-2 text-[11px] font-bold text-orange-800 outline-none cursor-pointer"
+                >
+                  {PHYSICS_LABS.map((lab) => (
+                    <option key={lab.id} value={lab.id}>
+                      KHTN {lab.grade}: {lab.shortTitle}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -180,8 +213,9 @@ export function TopBar({
           {is3DCanvasActive ? (
             <button
               type="button"
+              data-testid="graphics-fps-pill"
               onClick={onToggleGraphicsMode}
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer sm:px-3 sm:text-xs ${
+              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer sm:px-3 sm:text-xs [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-0.5 [@media(max-height:520px)]:text-[11px] ${
                 graphicsMode === 'high'
                   ? 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50/40'
                   : 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
@@ -193,10 +227,10 @@ export function TopBar({
               ) : (
                 <Cpu className="h-3.5 w-3.5 text-amber-600" />
               )}
-              <span className="hidden sm:inline">
+              <span className="hidden sm:inline [@media(max-height:520px)]:hidden">
                 {graphicsMode === 'high' ? 'Đồ họa Cao' : 'Low-spec'} ({fps} FPS)
               </span>
-              <span className="sm:hidden">
+              <span className="sm:hidden [@media(max-height:520px)]:inline">
                 {graphicsMode === 'high' ? 'Cao' : 'Nhẹ'} · {fps}
               </span>
             </button>
@@ -242,9 +276,9 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Row 2: Context-aware Daylight Sub-Navigation */}
+      {/* Row 2: Context-aware Daylight Sub-Navigation (hidden on short landscape phone to maximize 3D height) */}
       {is3DCanvasActive && (
-        <nav className="flex h-10 items-center gap-1.5 overflow-x-auto border-b border-slate-200 bg-[#F6F8FB] px-4">
+        <nav className="flex h-10 items-center gap-1.5 overflow-x-auto border-b border-slate-200 bg-[#F6F8FB] px-4 [@media(max-height:520px)]:hidden">
           {subjectMode === 'chemistry'
             ? MODE_TABS.map((tab) => {
                 const Icon = tab.icon;

@@ -25,6 +25,7 @@ export interface LabSceneHandle {
     pos: [number, number, number],
     target: [number, number, number]
   ) => void;
+  triggerBottlePour: (chemicalId: string) => void;
 }
 
 interface LabSceneProps {
@@ -72,6 +73,8 @@ function selectionToGuideKind(
   if (selection.kind === 'vessel') return 'vessel';
   if (selection.kind === 'tongs') return 'tongs';
   if (selection.kind === 'thermometer' || selection.kind === 'litmus') return 'measure';
+  if (selection.kind === 'match') return 'match';
+  if (selection.kind === 'cap') return 'cap';
   if (selection.kind === 'burner') return burnerOn ? 'cap' : 'match';
   return null;
 }
@@ -114,6 +117,7 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
   const isHigh = graphicsMode === 'high';
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const [activeDragKind, setActiveDragKind] = useState<DragKind>(null);
+  const [autoPourCmd, setAutoPourCmd] = useState<{ chemicalId: string; nonce: number } | null>(null);
 
   const vesselPosition: [number, number, number] = useMemo(
     () => (vesselOnTripod ? TRIPOD_TOP_POS : MAT_POS),
@@ -121,9 +125,19 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
   );
   const vesselMouthHeight = getVesselMouthHeight(vesselType);
 
+  // Khóa OrbitControls NGAY LẬP TỨC (đồng bộ) khi chạm vào bất kỳ vật thể 3D nào để camera không bao giờ cướp thao tác kéo
+  const lockOrbit = useCallback((locked: boolean) => {
+    if (controlsRef.current) {
+      controlsRef.current.enabled = !locked;
+    }
+  }, []);
+
   const handleDragChange = useCallback(
     (kind: DragKind, label: string | null) => {
       setActiveDragKind(kind);
+      if (controlsRef.current) {
+        controlsRef.current.enabled = !kind;
+      }
       if (kind && label) {
         onHoverChange(label);
       } else if (!kind) {
@@ -133,9 +147,137 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
     [onHoverChange]
   );
 
+  // Luồng Chạm 1 Chọn -> Chạm 2 Thực Hiện (Tap-1 Select -> Tap-2 Execute)
+  const handleTapVessel = useCallback(() => {
+    if (benchSelection?.kind === 'bottle') {
+      setAutoPourCmd({ chemicalId: benchSelection.chemical.id, nonce: Date.now() });
+      onSelectBenchItem(null);
+      return;
+    }
+    if (benchSelection?.kind === 'thermometer') {
+      onSetThermometerDipped(true);
+      onMeasureTemp();
+      onSelectBenchItem(null);
+      return;
+    }
+    if (benchSelection?.kind === 'litmus') {
+      onToggleLitmus();
+      onSelectBenchItem(null);
+      return;
+    }
+    if (benchSelection?.kind === 'tongs') {
+      onDropMetalIntoVessel(tongsMetal);
+      onSelectBenchItem(null);
+      return;
+    }
+    onSelectBenchItem({ kind: 'vessel' });
+  }, [
+    benchSelection,
+    onDropMetalIntoVessel,
+    onMeasureTemp,
+    onSelectBenchItem,
+    onSetThermometerDipped,
+    onToggleLitmus,
+    tongsMetal,
+  ]);
+
+  const handleTapBurner = useCallback(() => {
+    if (benchSelection?.kind === 'vessel') {
+      onMoveVesselToTripod(true);
+      onSelectBenchItem(null);
+      return;
+    }
+    if (benchSelection?.kind === 'match') {
+      onIgniteBurner();
+      onSelectBenchItem(null);
+      return;
+    }
+    if (benchSelection?.kind === 'cap') {
+      onSnuffBurner();
+      onSelectBenchItem(null);
+      return;
+    }
+    if (benchSelection?.kind === 'tongs') {
+      onSetTongsInFlame(true);
+      onSelectBenchItem(null);
+      return;
+    }
+    onSelectBenchItem({ kind: 'burner' });
+  }, [
+    benchSelection,
+    onIgniteBurner,
+    onMoveVesselToTripod,
+    onSelectBenchItem,
+    onSetTongsInFlame,
+    onSnuffBurner,
+  ]);
+
+  const handleTapDropZone = useCallback(
+    (zone: 'vessel_mouth' | 'tripod' | 'mat' | 'wash' | 'burner_wick' | 'flame') => {
+      if (zone === 'vessel_mouth') {
+        handleTapVessel();
+        return;
+      }
+      if (zone === 'tripod') {
+        onMoveVesselToTripod(true);
+        onSelectBenchItem(null);
+        return;
+      }
+      if (zone === 'mat') {
+        onMoveVesselToTripod(false);
+        onSelectBenchItem(null);
+        return;
+      }
+      if (zone === 'wash') {
+        onWashVessel();
+        onSelectBenchItem(null);
+        return;
+      }
+      if (zone === 'flame') {
+        onSetTongsInFlame(true);
+        onSelectBenchItem(null);
+        return;
+      }
+      if (zone === 'burner_wick') {
+        if (benchSelection?.kind === 'cap' || (benchSelection?.kind === 'burner' && visualState.burnerOn)) {
+          onSnuffBurner();
+        } else {
+          onIgniteBurner();
+        }
+        onSelectBenchItem(null);
+      }
+    },
+    [
+      benchSelection,
+      handleTapVessel,
+      onIgniteBurner,
+      onMoveVesselToTripod,
+      onSelectBenchItem,
+      onSetTongsInFlame,
+      onSnuffBurner,
+      onWashVessel,
+      visualState.burnerOn,
+    ]
+  );
+
   // Hiện chỉ dẫn 5 màu ngay khi học sinh ĐANG KÉO hoặc ĐANG CHỌN bất kỳ vật thể nào
   const effectiveGuideKind: DragKind =
     activeDragKind ?? selectionToGuideKind(benchSelection, visualState.burnerOn);
+  const isTapMode = !activeDragKind && Boolean(benchSelection);
+
+  const expectingVesselTap =
+    !activeDragKind &&
+    (benchSelection?.kind === 'bottle' ||
+      benchSelection?.kind === 'thermometer' ||
+      benchSelection?.kind === 'litmus' ||
+      benchSelection?.kind === 'tongs');
+
+  const expectingBurnerTap =
+    !activeDragKind &&
+    (benchSelection?.kind === 'vessel' ||
+      benchSelection?.kind === 'match' ||
+      benchSelection?.kind === 'cap' ||
+      benchSelection?.kind === 'tongs');
 
   useImperativeHandle(ref, () => ({
     zoomIn() {
@@ -168,31 +310,34 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
       ctrl.target.set(target[0], target[1], target[2]);
       ctrl.update();
     },
+    triggerBottlePour(chemicalId: string) {
+      setAutoPourCmd({ chemicalId, nonce: Date.now() });
+    },
   }));
 
   return (
     <Canvas
       shadows={isHigh}
-      dpr={isHigh ? [1.5, 2] : [1.25, 1.5]}
+      dpr={isHigh ? [1.5, 2] : 1}
       camera={{ position: DEFAULT_CAM_POS, fov: 39, near: 0.1, far: 50 }}
       gl={{
-        antialias: true,
+        antialias: isHigh,
         preserveDrawingBuffer: true,
         powerPreference: 'high-performance',
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.04,
       }}
       onPointerMissed={() => onSelectBenchItem(null)}
-      className="h-full w-full"
+      className="h-full w-full touch-none"
     >
       <color attach="background" args={['#e8f0f7']} />
       <fog attach="fog" args={['#e8f0f7', 18, 34]} />
 
-      <hemisphereLight args={['#ffffff', '#cbd5e1', isHigh ? 0.9 : 1.15]} />
-      {/* 3-Point Studio Lighting: Warm Key + Cool Fill + Crisp Rim */}
+      <hemisphereLight args={['#ffffff', '#cbd5e1', isHigh ? 0.9 : 1.35]} />
+      {/* 3-Point Studio Lighting: Warm Key + Cool Fill + Crisp Rim (Low-spec omits heavy 3rd directional & PMREM Env) */}
       <directionalLight
         position={[4.2, 6.2, 4.5]}
-        intensity={isHigh ? 1.55 : 1.32}
+        intensity={isHigh ? 1.55 : 1.42}
         color="#fff6e5"
         castShadow={isHigh}
         shadow-mapSize-width={1024}
@@ -206,14 +351,18 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
         shadow-bias={-0.0005}
       />
       <directionalLight position={[-4.0, 3.2, 2.0]} intensity={0.55} color="#cfe8ff" />
-      <directionalLight position={[0.4, 4.4, -4.2]} intensity={isHigh ? 0.95 : 0.45} color="#e0f2fe" />
+      {isHigh && (
+        <directionalLight position={[0.4, 4.4, -4.2]} intensity={0.95} color="#e0f2fe" />
+      )}
 
-      <Environment resolution={256}>
-        <Lightformer form="rect" intensity={2.4} color="#ffffff" position={[0, 5.2, 2.2]} rotation={[Math.PI / 2, 0, 0]} scale={[9, 4.5, 1]} />
-        <Lightformer form="rect" intensity={1.6} color="#e0f2fe" position={[-5.2, 2.4, 1.2]} rotation={[0, Math.PI / 2, 0]} scale={[6, 3.2, 1]} />
-        <Lightformer form="rect" intensity={1.5} color="#fef3c7" position={[5.2, 2.4, 1.8]} rotation={[0, -Math.PI / 2, 0]} scale={[6, 3.2, 1]} />
-        <Lightformer form="ring" intensity={1.3} color="#ffffff" position={[0, 3.6, -4.6]} scale={[4, 4, 1]} />
-      </Environment>
+      {isHigh && (
+        <Environment resolution={128} frames={1}>
+          <Lightformer form="rect" intensity={2.4} color="#ffffff" position={[0, 5.2, 2.2]} rotation={[Math.PI / 2, 0, 0]} scale={[9, 4.5, 1]} />
+          <Lightformer form="rect" intensity={1.6} color="#e0f2fe" position={[-5.2, 2.4, 1.2]} rotation={[0, Math.PI / 2, 0]} scale={[6, 3.2, 1]} />
+          <Lightformer form="rect" intensity={1.5} color="#fef3c7" position={[5.2, 2.4, 1.8]} rotation={[0, -Math.PI / 2, 0]} scale={[6, 3.2, 1]} />
+          <Lightformer form="ring" intensity={1.3} color="#ffffff" position={[0, 3.6, -4.6]} scale={[4, 4, 1]} />
+        </Environment>
+      )}
 
       <LabRoom3D graphicsMode={graphicsMode} variant="chemistry" />
 
@@ -225,10 +374,13 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
         stirTrigger={stirTrigger}
         paused={paused}
         speedMultiplier={speedMultiplier}
+        isSelected={benchSelection?.kind === 'vessel'}
+        expectingTapTarget={expectingVesselTap}
         onStir={onStir}
         onMoveToTripod={onMoveVesselToTripod}
         onWashVessel={onWashVessel}
-        onSelectVessel={() => onSelectBenchItem({ kind: 'vessel' })}
+        onTapVessel={handleTapVessel}
+        onLockOrbit={lockOrbit}
         onHoverChange={onHoverChange}
         onDragChange={handleDragChange}
       />
@@ -242,15 +394,27 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
         graphicsMode={graphicsMode}
         vesselPosition={vesselPosition}
         onPickTube={onPickTube}
+        onLockOrbit={lockOrbit}
         onHoverChange={onHoverChange}
         onDragChange={handleDragChange}
       />
       <AlcoholBurner
         burnerOn={visualState.burnerOn}
         graphicsMode={graphicsMode}
+        selectedKind={
+          benchSelection?.kind === 'burner' ||
+          benchSelection?.kind === 'match' ||
+          benchSelection?.kind === 'cap'
+            ? benchSelection.kind
+            : null
+        }
+        expectingBurnerTap={expectingBurnerTap}
         onIgniteBurner={onIgniteBurner}
         onSnuffBurner={onSnuffBurner}
-        onSelectBurner={() => onSelectBenchItem({ kind: 'burner' })}
+        onTapBurner={handleTapBurner}
+        onSelectMatch={() => onSelectBenchItem({ kind: 'match' })}
+        onSelectCap={() => onSelectBenchItem({ kind: 'cap' })}
+        onLockOrbit={lockOrbit}
         onHoverChange={onHoverChange}
         onDragChange={handleDragChange}
       />
@@ -260,29 +424,37 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
         vesselPosition={vesselPosition}
         vesselMouthHeight={vesselMouthHeight}
         dipped={thermometerDipped}
+        isSelected={benchSelection?.kind === 'thermometer'}
         onSetDipped={onSetThermometerDipped}
         onMeasureTemp={onMeasureTemp}
         onSelectThermometer={() => onSelectBenchItem({ kind: 'thermometer' })}
+        onLockOrbit={lockOrbit}
         onHoverChange={onHoverChange}
         onDragChange={handleDragChange}
       />
       <LitmusStrips
         pH={visualState.pH}
         litmusActive={litmusActive}
+        isSelected={benchSelection?.kind === 'litmus'}
         graphicsMode={graphicsMode}
         vesselPosition={vesselPosition}
         onToggleLitmus={onToggleLitmus}
         onUseDropper={onUseDropper}
         onSelectLitmus={() => onSelectBenchItem({ kind: 'litmus' })}
+        onLockOrbit={lockOrbit}
         onHoverChange={onHoverChange}
         onDragChange={handleDragChange}
       />
       <ReagentContainers
         stagedChemicals={stagedChemicals}
         vesselPosition={vesselPosition}
+        vesselMouthHeight={vesselMouthHeight}
+        selectedBottleId={benchSelection?.kind === 'bottle' ? benchSelection.chemical.id : null}
+        autoPourCmd={autoPourCmd}
         graphicsMode={graphicsMode}
         onPourChemical={onPourStagedChemical}
         onSelectBottle={(chem) => onSelectBenchItem({ kind: 'bottle', chemical: chem })}
+        onLockOrbit={lockOrbit}
         onHoverChange={onHoverChange}
         onDragChange={handleDragChange}
       />
@@ -296,21 +468,26 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
         onSetInFlame={onSetTongsInFlame}
         onDropMetalIntoVessel={onDropMetalIntoVessel}
         onSelectTongs={() => onSelectBenchItem({ kind: 'tongs' })}
+        onLockOrbit={lockOrbit}
         onHoverChange={onHoverChange}
         onDragChange={handleDragChange}
       />
 
-      {/* Hệ thống chỉ dẫn vùng thả 5 mã màu */}
+      {/* Hệ thống chỉ dẫn vùng thả & chạm 2 bước 5 mã màu */}
       <DropZoneGuides
         dragKind={effectiveGuideKind}
+        isTapMode={isTapMode}
         vesselPosition={vesselPosition}
         vesselMouthHeight={vesselMouthHeight}
         vesselOnTripod={vesselOnTripod}
         burnerOn={visualState.burnerOn}
+        onTapZone={handleTapDropZone}
       />
 
+      {/* Baked static shadow (frames=1) in High mode ONLY -> 0 per-frame shadow blur overhead */}
       {isHigh && (
         <ContactShadows
+          frames={1}
           position={[0, 0.003, 0.1]}
           opacity={0.34}
           scale={9.2}
@@ -326,7 +503,7 @@ export const LabScene = forwardRef<LabSceneHandle, LabSceneProps>(function LabSc
         </EffectComposer>
       )}
 
-      {/* Automatically pauses camera rotation while user is holding/carrying a 3D lab object */}
+      {/* Automatically pauses camera rotation immediately while user drags any 3D lab object */}
       <OrbitControls
         ref={controlsRef}
         makeDefault

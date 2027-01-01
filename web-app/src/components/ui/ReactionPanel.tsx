@@ -125,7 +125,9 @@ export function ReactionPanel({
 }: ReactionPanelProps) {
   const [saving, setSaving] = useState(false);
   const [collapsed, setCollapsed] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+    typeof window !== 'undefined'
+      ? window.innerWidth < 1024 || window.innerHeight < 520
+      : false
   );
   const toggleCollapsed = (next: boolean) => {
     setCollapsed(next);
@@ -157,7 +159,7 @@ export function ReactionPanel({
       <button
         type="button"
         onClick={() => toggleCollapsed(false)}
-        className="absolute right-3 top-3 z-20 flex items-center gap-2 rounded-xl border border-slate-200 bg-white/94 px-3 py-2 text-xs font-bold text-slate-800 shadow-md backdrop-blur-md hover:border-blue-300 hover:bg-white cursor-pointer"
+        className="absolute right-3 top-3 z-20 flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/94 px-3 py-2 text-xs font-bold text-slate-800 shadow-md backdrop-blur-md hover:border-blue-300 hover:bg-white cursor-pointer [@media(max-height:520px)]:right-2 [@media(max-height:520px)]:top-2 [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1.5 [@media(max-height:520px)]:text-[11px]"
         title="Mở bảng kết quả phản ứng"
       >
         <PanelRightOpen className="h-4 w-4 text-blue-600" />

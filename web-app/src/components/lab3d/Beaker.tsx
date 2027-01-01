@@ -20,10 +20,13 @@ interface BeakerProps {
   stirTrigger: number;
   paused: boolean;
   speedMultiplier: number;
+  isSelected?: boolean;
+  expectingTapTarget?: boolean;
   onStir: () => void;
   onMoveToTripod: (onTripod: boolean) => void;
   onWashVessel: () => void;
-  onSelectVessel: () => void;
+  onTapVessel: () => void;
+  onLockOrbit: (locked: boolean) => void;
   onHoverChange: (label: string | null) => void;
   onDragChange: (kind: DragKind, label: string | null) => void;
 }
@@ -217,10 +220,13 @@ export function Beaker({
   stirTrigger,
   paused,
   speedMultiplier,
+  isSelected = false,
+  expectingTapTarget = false,
   onStir,
   onMoveToTripod,
   onWashVessel,
-  onSelectVessel,
+  onTapVessel,
+  onLockOrbit,
   onHoverChange,
   onDragChange,
 }: BeakerProps) {
@@ -290,18 +296,26 @@ export function Beaker({
           SCRATCH_HIT.z - dragPosRef.current.z
         );
         const nearTripod =
-          distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, TRIPOD_TOP_POS[0], TRIPOD_TOP_POS[2]) < 0.85;
+          distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, TRIPOD_TOP_POS[0], TRIPOD_TOP_POS[2]) < 0.78;
         const nearWash =
-          distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, WASH_ZONE_POS[0], WASH_ZONE_POS[2]) < 0.72;
-        dragPosRef.current.set(
-          SCRATCH_HIT.x,
-          nearTripod ? TRIPOD_TOP_POS[1] + 0.12 : 0.56,
-          SCRATCH_HIT.z
-        );
+          distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, WASH_ZONE_POS[0], WASH_ZONE_POS[2]) < 0.75;
+        const nearMat =
+          vesselOnTripod &&
+          distanceXZ(SCRATCH_HIT.x, SCRATCH_HIT.z, MAT_POS[0], MAT_POS[2]) < 0.78;
+
+        if (nearTripod) {
+          dragPosRef.current.set(TRIPOD_TOP_POS[0], TRIPOD_TOP_POS[1] + 0.14, TRIPOD_TOP_POS[2]);
+        } else if (nearWash) {
+          dragPosRef.current.set(WASH_ZONE_POS[0], 0.24, WASH_ZONE_POS[2]);
+        } else if (nearMat) {
+          dragPosRef.current.set(MAT_POS[0], 0.24, MAT_POS[2]);
+        } else {
+          dragPosRef.current.set(SCRATCH_HIT.x, 0.56, SCRATCH_HIT.z);
+        }
         onDragChange(
           'vessel',
           nearTripod
-            ? `🟠 Thả ${VESSEL_NAME_VI[vesselType]} lên KIỀNG 3 CHÂN để đun nóng!`
+            ? `🟠 Đã hút vào Kiềng 3 chân — Thả ${VESSEL_NAME_VI[vesselType]} để đun nóng!`
             : nearWash
               ? `🔵 Thả để RỬA SẠCH ${VESSEL_NAME_VI[vesselType]}!`
               : `🟠 Kéo sang Kiềng 3 chân (vòng Cam) để đun, hoặc về Thảm giữa bàn (vòng Xanh lam)`
@@ -312,6 +326,7 @@ export function Beaker({
     const handleUp = () => {
       if (draggingRodRef.current) {
         draggingRodRef.current = false;
+        onLockOrbit(false);
         document.body.style.cursor = 'auto';
         onDragChange(null, null);
         onStir();
@@ -320,16 +335,17 @@ export function Beaker({
 
       if (!draggingVesselRef.current) return;
       draggingVesselRef.current = false;
+      onLockOrbit(false);
       document.body.style.cursor = 'auto';
 
-      const wasClick = movedDistRef.current < 0.16;
+      const wasClick = movedDistRef.current < 0.18;
       if (wasClick) {
-        onSelectVessel();
+        onTapVessel();
       } else {
         const x = dragPosRef.current.x;
         const z = dragPosRef.current.z;
-        const nearTripod = distanceXZ(x, z, TRIPOD_TOP_POS[0], TRIPOD_TOP_POS[2]) < 0.85;
-        const nearWash = distanceXZ(x, z, WASH_ZONE_POS[0], WASH_ZONE_POS[2]) < 0.72;
+        const nearTripod = distanceXZ(x, z, TRIPOD_TOP_POS[0], TRIPOD_TOP_POS[2]) < 0.82;
+        const nearWash = distanceXZ(x, z, WASH_ZONE_POS[0], WASH_ZONE_POS[2]) < 0.78;
         if (nearTripod) {
           onMoveToTripod(true);
         } else if (nearWash) {
@@ -343,21 +359,25 @@ export function Beaker({
 
     window.addEventListener('pointermove', handleMove);
     window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
     return () => {
       window.removeEventListener('pointermove', handleMove);
       window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
     };
   }, [
     camera,
     gl,
     homePos,
     onDragChange,
+    onLockOrbit,
     onMoveToTripod,
-    onSelectVessel,
     onStir,
+    onTapVessel,
     onWashVessel,
     pointerNdc,
     raycaster,
+    vesselOnTripod,
     vesselType,
   ]);
 
@@ -368,7 +388,7 @@ export function Beaker({
     }
 
     const dt = Math.min(delta, 0.05);
-    const moveK = 1 - Math.exp(-10 * dt);
+    const moveK = 1 - Math.exp(-(draggingVesselRef.current ? 18 : 11) * dt);
 
     if (rootGroupRef.current) {
       const tx = draggingVesselRef.current ? dragPosRef.current.x : homePos[0];
@@ -482,33 +502,43 @@ export function Beaker({
 
   const handleVesselDown = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    // Nếu đang ở chế độ Chạm 1 (ví dụ đã chọn chai hóa chất / nhiệt kế / giấy quỳ) -> Chạm 2 vào cốc thực hiện ngay!
+    if (expectingTapTarget) {
+      onTapVessel();
+      return;
+    }
+    onLockOrbit(true);
     draggingVesselRef.current = true;
     movedDistRef.current = 0;
     dragPosRef.current.set(...homePos);
     document.body.style.cursor = 'grabbing';
     onDragChange(
       'vessel',
-      `🟠 Đang cầm ${VESSEL_NAME_VI[vesselType]} — Kéo lên Kiềng 3 chân (Cam) để đun hoặc đặt xuống bàn (Xanh lam)!`
+      `🟠 Đang cầm ${VESSEL_NAME_VI[vesselType]} — Kéo lên Kiềng 3 chân (Cam) để đun hoặc chạm chọn rồi chạm Kiềng!`
     );
   };
 
   const handleRodDown = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    if (expectingTapTarget) {
+      onTapVessel();
+      return;
+    }
+    onLockOrbit(true);
     draggingRodRef.current = true;
     movedDistRef.current = 0;
     document.body.style.cursor = 'grabbing';
     onDragChange('measure', '🟣 Đang cầm Đũa khuấy thủy tinh — Xoay để khuấy đều dung dịch!');
   };
 
-  // Chuẩn thủy tinh sắc nét: ZERO MeshTransmissionMaterial, ZERO castShadow sọc răng cưa
+  const isHigh = graphicsMode === 'high';
+  // Chuẩn thủy tinh sắc nét: ZERO MeshTransmissionMaterial, ZERO castShadow sọc răng cưa; Low-spec dùng shader siêu nhẹ
   const glassMaterialProps = {
-    color: hovered ? '#e0f2fe' : '#f4faff',
+    color: hovered || isSelected ? '#e0f2fe' : '#f4faff',
     transparent: true,
-    opacity: hovered ? 0.22 : 0.16,
-    roughness: 0.04,
+    opacity: hovered || isSelected ? 0.24 : 0.16,
+    roughness: isHigh ? 0.04 : 0.08,
     metalness: 0.05,
-    clearcoat: 1,
-    clearcoatRoughness: 0.04,
     depthWrite: false,
     side: THREE.FrontSide as THREE.Side,
   };
@@ -545,12 +575,27 @@ export function Beaker({
           color={visualState.liquidColorHex}
           transparent
           opacity={visualState.liquidOpacity}
-          roughness={0.06}
+          roughness={0.08}
           metalness={0.02}
-          clearcoat={0.75}
+          clearcoat={isHigh ? 0.75 : 0}
           depthWrite={false}
         />
       </mesh>
+
+      {/* Enlarged 1.25x invisible vessel hitbox for effortless mobile tap & drag */}
+      <mesh position={[0, vesselType === 'evaporating_dish' ? 0.26 : 0.82, 0]}>
+        <cylinderGeometry
+          args={[0.84, 0.82, vesselType === 'evaporating_dish' ? 0.56 : 1.68, 12]}
+        />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+
+      {isSelected && !draggingVesselRef.current && (
+        <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.74, 0.82, 36]} />
+          <meshBasicMaterial color="#f97316" transparent opacity={0.92} />
+        </mesh>
+      )}
 
       {/* Crisp Meniscus Highlight Ring */}
       <mesh
@@ -611,7 +656,11 @@ export function Beaker({
           </mesh>
           {/* Thành cốc thủy tinh trong suốt sắc nét */}
           <mesh geometry={beakerWallGeom} renderOrder={4}>
-            <meshPhysicalMaterial {...glassMaterialProps} />
+            {isHigh ? (
+              <meshPhysicalMaterial {...glassMaterialProps} clearcoat={1} clearcoatRoughness={0.04} />
+            ) : (
+              <meshStandardMaterial {...glassMaterialProps} />
+            )}
           </mesh>
           {/* Dải sáng phản chiếu mảnh tạo cảm giác thủy tinh thật */}
           <mesh position={[-0.56, 0.82, 0.38]} rotation={[0, -0.58, 0]} renderOrder={5}>

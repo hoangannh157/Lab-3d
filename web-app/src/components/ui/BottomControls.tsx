@@ -31,7 +31,7 @@ export function BottomControls({
   onSelectDemo,
 }: BottomControlsProps) {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex flex-col items-center gap-2 px-4">
+    <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex flex-col items-center gap-2 px-4 [@media(max-height:520px)]:bottom-1.5 [@media(max-height:520px)]:gap-1">
       {/* Quick 4 Verified Demo Cards */}
       {showDemosDrawer && (
         <div className="pointer-events-auto flex max-w-2xl flex-wrap justify-center gap-2 rounded-2xl border border-slate-200 bg-white/95 p-2.5 shadow-lg backdrop-blur-md">
@@ -63,17 +63,17 @@ export function BottomControls({
         </div>
       )}
 
-      {/* Contextual Hint / 3D Hover Feedback Pill */}
+      {/* Contextual Hint / 3D Hover Feedback Pill (hidden on short landscape phones < 520px) */}
       <div
         title={hintText}
-        className="pointer-events-auto flex max-w-[92vw] items-center gap-2 rounded-full border border-slate-200 bg-white/92 px-3.5 py-1 text-[11px] font-medium text-slate-700 shadow-sm backdrop-blur-md sm:max-w-xl sm:px-4 sm:py-1.5 sm:text-xs"
+        className="pointer-events-auto flex max-w-[92vw] items-center gap-2 rounded-full border border-slate-200 bg-white/92 px-3.5 py-1 text-[11px] font-medium text-slate-700 shadow-sm backdrop-blur-md sm:max-w-xl sm:px-4 sm:py-1.5 sm:text-xs [@media(max-height:520px)]:hidden"
       >
         <Info className="h-3.5 w-3.5 shrink-0 text-blue-600" />
         <span className="truncate">{hintText}</span>
       </div>
 
       {/* Playback Control Bar */}
-      <div className="pointer-events-auto flex max-w-[94vw] items-center gap-1.5 rounded-2xl border border-slate-200 bg-white/94 px-2.5 py-1.5 shadow-md backdrop-blur-md sm:gap-2 sm:px-3">
+      <div className="pointer-events-auto flex max-w-[94vw] items-center gap-1.5 rounded-2xl border border-slate-200 bg-white/94 px-2.5 py-1.5 shadow-md backdrop-blur-md sm:gap-2 sm:px-3 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:px-2">
         <button
           type="button"
           onClick={onTogglePause}
