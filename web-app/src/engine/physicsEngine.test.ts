@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import sharedPhysicsJson from '../../../data-pipeline/shared_physics_tests.json';
+import sharedPhysicsJson from './__fixtures__/shared_physics_tests.json';
 import {
   type ArchimedesInput,
   type CircuitInput,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import sharedCasesJson from '../../../data-pipeline/shared_test_cases.json';
+import sharedCasesJson from './__fixtures__/shared_test_cases.json';
 import experimentsJson from '../data/experiments.json';
 import type { ExperimentFSM } from '../types/lab';
 import { advanceExperimentFsm, createInitialFsmState } from './experimentFsm';
