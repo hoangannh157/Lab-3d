@@ -1,0 +1,1415 @@
+[
+  {
+    "id": "rule_cuso4_naoh",
+    "reactantIds": ["cuso4_aq", "naoh_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CuSO4 + 2NaOH -> Cu(OH)2 v + Na2SO4",
+      "phenomenonVi": "Xuất hiện kết tủa keo màu xanh lam không tan của copper(II) hydroxide lắng dần xuống đáy cốc; màu xanh của dung dịch nhạt dần và hoàn toàn không có bọt khí thoát ra.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Sodium hydroxide là base mạnh gây ăn mòn. Đeo kính bảo hộ, không chạm tay trực tiếp vào dung dịch.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50–51",
+      "targetVisual": {
+        "liquidLevel": 0.62,
+        "liquidColorHex": "#7ac2fa",
+        "liquidOpacity": 0.58,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.82,
+        "precipitateColorHex": "#1463e6",
+        "smokeLevel": 0,
+        "temperatureC": 26.2,
+        "pH": 9.8,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_cuso4_koh",
+    "reactantIds": ["cuso4_aq", "koh_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CuSO4 + 2KOH -> Cu(OH)2 v + K2SO4",
+      "phenomenonVi": "Xuất hiện kết tủa keo màu xanh lam không tan của copper(II) hydroxide lắng xuống đáy cốc; không có bọt khí thoát ra.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Potassium hydroxide là base mạnh gây ăn mòn da và mắt.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.62,
+        "liquidColorHex": "#80c6fa",
+        "liquidOpacity": 0.56,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.8,
+        "precipitateColorHex": "#1565e6",
+        "smokeLevel": 0,
+        "temperatureC": 26.0,
+        "pH": 9.8,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_cuso4_caoh2",
+    "reactantIds": ["cuso4_aq", "caoh2_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CuSO4 + Ca(OH)2 -> Cu(OH)2 v + CaSO4",
+      "phenomenonVi": "Xuất hiện kết tủa màu xanh lam của copper(II) hydroxide lắng xuống đáy cốc; không có bọt khí thoát ra.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "irritant",
+      "safetyAlertVi": "Dung dịch muối đồng và nước vôi trong có thể gây kích ứng mắt và da.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50–51",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#88c9fa",
+        "liquidOpacity": 0.6,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.74,
+        "precipitateColorHex": "#1c6fe8",
+        "smokeLevel": 0,
+        "temperatureC": 25.8,
+        "pH": 9.2,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_cuso4_baoh2",
+    "reactantIds": ["cuso4_aq", "baoh2_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CuSO4 + Ba(OH)2 -> Cu(OH)2 v + BaSO4 v",
+      "phenomenonVi": "Xuất hiện đồng thời kết tủa xanh lam Cu(OH)2 và kết tủa trắng dày BaSO4 lắng xuống đáy cốc, dung dịch nhạt màu rõ rệt và không có bọt khí.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Barium hydroxide có tính ăn mòn và độc tính; không để tiếp xúc da và rửa tay kỹ.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.62,
+        "liquidColorHex": "#bae0fc",
+        "liquidOpacity": 0.68,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.9,
+        "precipitateColorHex": "#4d8be6",
+        "smokeLevel": 0,
+        "temperatureC": 26.4,
+        "pH": 8.6,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_baking_soda_vinegar",
+    "reactantIds": ["baking_soda_s", "vinegar_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "NaHCO3 + CH3COOH -> CH3COONa + H2O + CO2 ^",
+      "phenomenonVi": "Bột sodium hydrogencarbonate tan nhanh, sủi bọt khí carbon dioxide (CO2) không màu rất mạnh, không tạo kết tủa và nhiệt độ giảm nhẹ (thu nhiệt).",
+      "thermalStatus": "endothermic",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "Phản ứng an toàn với vật phẩm đời thường; dùng lượng vừa phải để tránh bọt CO2 trào khỏi cốc.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 51; KHTN 9, tr. 125",
+      "targetVisual": {
+        "liquidLevel": 0.58,
+        "liquidColorHex": "#f5eccb",
+        "liquidOpacity": 0.34,
+        "bubbleRate": 0.86,
+        "bubbleColorHex": "#f8fafc",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.08,
+        "temperatureC": 21.6,
+        "pH": 6.2,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_hcl_baking_soda",
+    "reactantIds": ["hcl_aq", "baking_soda_s"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "NaHCO3 + HCl -> NaCl + H2O + CO2 ^",
+      "phenomenonVi": "Bột sodium hydrogencarbonate phản ứng mãnh liệt với hydrochloric acid, sủi bọt khí CO2 không màu rất nhanh và dung dịch trở nên trong suốt.",
+      "thermalStatus": "endothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Hydrochloric acid có tính ăn mòn; thêm từ từ để tránh bọt bắn ra ngoài.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 51",
+      "targetVisual": {
+        "liquidLevel": 0.56,
+        "liquidColorHex": "#eaf6ff",
+        "liquidOpacity": 0.24,
+        "bubbleRate": 0.92,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.12,
+        "temperatureC": 22.1,
+        "pH": 4.2,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_caco3_hcl",
+    "reactantIds": ["caco3_s", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2 ^",
+      "phenomenonVi": "Mẩu đá vôi (calcium carbonate) tan dần trong dung dịch hydrochloric acid, sủi bọt khí CO2 không màu liên tục (khí này làm đục nước vôi trong).",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Hydrochloric acid gây ăn mòn; đeo kính bảo hộ khi cho đá vôi vào dung dịch acid.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 49–50",
+      "targetVisual": {
+        "liquidLevel": 0.56,
+        "liquidColorHex": "#e9f5fe",
+        "liquidOpacity": 0.28,
+        "bubbleRate": 0.84,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.1,
+        "precipitateColorHex": "#e7e5e4",
+        "smokeLevel": 0.08,
+        "temperatureC": 25.6,
+        "pH": 4.5,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_caco3_vinegar",
+    "reactantIds": ["caco3_s", "vinegar_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CaCO3 + 2CH3COOH -> (CH3COO)2Ca + H2O + CO2 ^",
+      "phenomenonVi": "Đá vôi tan dần trong acetic acid (giấm ăn) và xuất hiện bọt khí không màu CO2 thoát ra đều từ bề mặt chất rắn.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "Phản ứng an toàn, tốc độ thoát khí vừa phải.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 125",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#f4eac7",
+        "liquidOpacity": 0.34,
+        "bubbleRate": 0.62,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.12,
+        "precipitateColorHex": "#e7e5e4",
+        "smokeLevel": 0.04,
+        "temperatureC": 24.8,
+        "pH": 5.4,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_na2co3_hcl",
+    "reactantIds": ["na2co3_aq", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Na2CO3 + 2HCl -> 2NaCl + H2O + CO2 ^",
+      "phenomenonVi": "Dung dịch sủi bọt khí không màu CO2 rất mạnh, không tạo kết tủa và dung dịch sau phản ứng trong suốt.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Hydrochloric acid có tính ăn mòn cao; thao tác cẩn thận tránh bắn dung dịch.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#eaf6ff",
+        "liquidOpacity": 0.22,
+        "bubbleRate": 0.88,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.08,
+        "temperatureC": 25.4,
+        "pH": 5.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_na2co3_caoh2",
+    "reactantIds": ["na2co3_aq", "caoh2_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Na2CO3 + Ca(OH)2 -> CaCO3 v + 2NaOH",
+      "phenomenonVi": "Dung dịch hóa trắng đục do xuất hiện kết tủa trắng mịn calcium carbonate (CaCO3) lắng xuống đáy cốc; không có bọt khí.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Sản phẩm có sodium hydroxide mang tính kiềm ăn mòn; tránh để dung dịch dính vào mắt.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#f1f5f9",
+        "liquidOpacity": 0.72,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.74,
+        "precipitateColorHex": "#f8fafc",
+        "smokeLevel": 0,
+        "temperatureC": 25.5,
+        "pH": 12.4,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_hcl_naoh",
+    "reactantIds": ["hcl_aq", "naoh_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "HCl + NaOH -> NaCl + H2O",
+      "phenomenonVi": "Phản ứng trung hòa giữa hydrochloric acid và sodium hydroxide tạo muối sodium chloride tan và nước. Dung dịch trong suốt, không sủi bọt, không kết tủa, pH tiến về 7,0 và tỏa nhiệt rõ rệt.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Cả HCl và NaOH đều là chất ăn mòn mạnh; phản ứng tỏa nhiệt nên tránh cầm tay trực tiếp đáy cốc.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 40",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#e9f6ff",
+        "liquidOpacity": 0.2,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.08,
+        "temperatureC": 33.8,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_hcl_koh",
+    "reactantIds": ["hcl_aq", "koh_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "HCl + KOH -> KCl + H2O",
+      "phenomenonVi": "Phản ứng trung hòa tạo dung dịch potassium chloride trong suốt, không bọt khí, pH trung tính 7,0 và tỏa nhiệt.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Cả HCl và KOH đều ăn mòn da và mắt; luôn đeo kính bảo hộ.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 40",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#eaf6ff",
+        "liquidOpacity": 0.2,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.06,
+        "temperatureC": 33.4,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_hcl_caoh2",
+    "reactantIds": ["hcl_aq", "caoh2_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "2HCl + Ca(OH)2 -> CaCl2 + 2H2O",
+      "phenomenonVi": "Phản ứng trung hòa giữa hydrochloric acid và calcium hydroxide tạo dung dịch muối calcium chloride trong suốt, không sủi bọt khí và tỏa nhiệt nhẹ.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Hydrochloric acid gây ăn mòn và nước vôi trong gây kích ứng mắt.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 40",
+      "targetVisual": {
+        "liquidLevel": 0.58,
+        "liquidColorHex": "#eaf6ff",
+        "liquidOpacity": 0.21,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.05,
+        "temperatureC": 31.2,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_h2so4_naoh",
+    "reactantIds": ["h2so4_aq", "naoh_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "H2SO4 + 2NaOH -> Na2SO4 + 2H2O",
+      "phenomenonVi": "Phản ứng trung hòa giữa sulfuric acid loãng và sodium hydroxide tạo dung dịch muối sodium sulfate trong suốt, không có bọt khí và tỏa nhiệt rõ rệt.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Cả H2SO4 và NaOH đều là hóa chất ăn mòn mạnh.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 40",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#ecf7ff",
+        "liquidOpacity": 0.2,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.08,
+        "temperatureC": 34.5,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_h2so4_baoh2",
+    "reactantIds": ["h2so4_aq", "baoh2_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "H2SO4 + Ba(OH)2 -> BaSO4 v + 2H2O",
+      "phenomenonVi": "Xuất hiện kết tủa trắng mịn rất dày của barium sulfate (BaSO4) không tan trong acid, đồng thời phản ứng trung hòa tỏa nhiệt và không sủi bọt khí.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Sulfuric acid và barium hydroxide đều ăn mòn mạnh; không để dính da.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.62,
+        "liquidColorHex": "#f1f5f9",
+        "liquidOpacity": 0.8,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.86,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.06,
+        "temperatureC": 32.6,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_h2so4_bacl2",
+    "reactantIds": ["h2so4_aq", "bacl2_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "H2SO4 + BaCl2 -> BaSO4 v + 2HCl",
+      "phenomenonVi": "Xuất hiện ngay kết tủa trắng không tan của barium sulfate (BaSO4) đặc trưng để nhận biết gốc sulfate; không có bọt khí thoát ra.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "toxic",
+      "safetyAlertVi": "Barium chloride có độc tính và sulfuric acid có tính ăn mòn; rửa tay kỹ sau thí nghiệm.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#f1f5f9",
+        "liquidOpacity": 0.78,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.82,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0,
+        "temperatureC": 25.4,
+        "pH": 1.6,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_na2so4_bacl2",
+    "reactantIds": ["na2so4_aq", "bacl2_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Na2SO4 + BaCl2 -> BaSO4 v + 2NaCl",
+      "phenomenonVi": "Xuất hiện kết tủa trắng dày barium sulfate (BaSO4) lắng xuống đáy cốc; không có bọt khí thoát ra.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "toxic",
+      "safetyAlertVi": "Barium chloride là muối kim loại nặng có độc tính; không nếm hoặc để dính da.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#f1f5f9",
+        "liquidOpacity": 0.76,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.8,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0,
+        "temperatureC": 25.2,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_agno3_hcl",
+    "reactantIds": ["agno3_aq", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "AgNO3 + HCl -> AgCl v + HNO3",
+      "phenomenonVi": "Xuất hiện kết tủa trắng dạng bông của silver chloride (AgCl) không tan trong acid, lắng xuống đáy cốc; không có bọt khí.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Silver nitrate và hydrochloric acid đều có tính ăn mòn; AgNO3 làm sạm da dưới ánh sáng.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#f1f5f9",
+        "liquidOpacity": 0.74,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.78,
+        "precipitateColorHex": "#f8fafc",
+        "smokeLevel": 0,
+        "temperatureC": 25.3,
+        "pH": 1.6,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_agno3_nacl",
+    "reactantIds": ["agno3_aq", "nacl_s"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "AgNO3 + NaCl -> AgCl v + NaNO3",
+      "phenomenonVi": "Xuất hiện kết tủa trắng không tan của silver chloride (AgCl) đặc trưng nhận biết ion chloride; không có bọt khí.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Tránh để dung dịch silver nitrate dính vào da và quần áo.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.56,
+        "liquidColorHex": "#f1f5f9",
+        "liquidOpacity": 0.74,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.76,
+        "precipitateColorHex": "#f8fafc",
+        "smokeLevel": 0,
+        "temperatureC": 25.2,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_zn_hcl",
+    "reactantIds": ["zn_s", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Zn + 2HCl -> ZnCl2 + H2 ^",
+      "phenomenonVi": "Hạt kẽm (Zn) tan dần trong dung dịch hydrochloric acid, sủi bọt khí không màu (hydrogen H2) rất mạnh, dung dịch trong suốt và ấm lên (tỏa nhiệt).",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Khí H2 dễ cháy nổ khi trộn với không khí; không đưa ngọn lửa lại gần miệng cốc khi khí đang thoát mạnh.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 36",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#eaf6ff",
+        "liquidOpacity": 0.25,
+        "bubbleRate": 0.85,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.14,
+        "precipitateColorHex": "#94a3b8",
+        "smokeLevel": 0.08,
+        "temperatureC": 32.4,
+        "pH": 3.4,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_fe_hcl",
+    "reactantIds": ["fe_s", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Fe + 2HCl -> FeCl2 + H2 ^",
+      "phenomenonVi": "Đinh sắt (Fe) tan dần, xuất hiện bọt khí không màu (hydrogen H2) thoát ra trên bề mặt kim loại và dung dịch chuyển sang màu lục nhạt (FeCl2). Chứng tỏ Fe đứng trước H trong dãy hoạt động hóa học.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Hydrochloric acid gây ăn mòn và khí H2 dễ cháy; tránh đưa ngọn lửa gần miệng cốc.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 92",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#bbf7d0",
+        "liquidOpacity": 0.36,
+        "bubbleRate": 0.68,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.14,
+        "precipitateColorHex": "#64748b",
+        "smokeLevel": 0.04,
+        "temperatureC": 29.8,
+        "pH": 3.6,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_mg_hcl",
+    "reactantIds": ["mg_s", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Mg + 2HCl -> MgCl2 + H2 ^",
+      "phenomenonVi": "Dải magnesium (Mg) tan rất nhanh trong hydrochloric acid, sủi bọt khí H2 dữ dội và tỏa nhiều nhiệt.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "flammable",
+      "safetyAlertVi": "Phản ứng tỏa nhiệt mạnh và giải phóng nhiều khí H2 dễ cháy; chỉ dùng mẩu Mg nhỏ.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 36",
+      "targetVisual": {
+        "liquidLevel": 0.56,
+        "liquidColorHex": "#eaf6ff",
+        "liquidOpacity": 0.28,
+        "bubbleRate": 0.96,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.06,
+        "precipitateColorHex": "#cbd5e1",
+        "smokeLevel": 0.18,
+        "temperatureC": 41.2,
+        "pH": 4.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_al_hcl",
+    "reactantIds": ["al_s", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "2Al + 6HCl -> 2AlCl3 + 3H2 ^",
+      "phenomenonVi": "Lá nhôm (Al) tan dần, sủi bọt khí H2 mạnh, dung dịch không màu và tỏa nhiệt rõ rệt.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Hydrochloric acid gây ăn mòn; tránh lửa do phản ứng sinh khí H2.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 90",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#eaf6ff",
+        "liquidOpacity": 0.26,
+        "bubbleRate": 0.88,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.08,
+        "precipitateColorHex": "#d4d4d8",
+        "smokeLevel": 0.12,
+        "temperatureC": 36.5,
+        "pH": 3.2,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_zn_h2so4",
+    "reactantIds": ["zn_s", "h2so4_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Zn + H2SO4 -> ZnSO4 + H2 ^",
+      "phenomenonVi": "Hạt kẽm tan dần trong sulfuric acid loãng, sủi bọt khí không màu H2 đều đặn và tỏa nhiệt nhẹ.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Sulfuric acid ăn mòn và khí H2 dễ cháy; thao tác xa ngọn lửa.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 36",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#edf7ff",
+        "liquidOpacity": 0.25,
+        "bubbleRate": 0.82,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.14,
+        "precipitateColorHex": "#94a3b8",
+        "smokeLevel": 0.06,
+        "temperatureC": 31.8,
+        "pH": 3.2,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_fe_cuso4",
+    "reactantIds": ["fe_s", "cuso4_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Fe + CuSO4 -> FeSO4 + Cu v",
+      "phenomenonVi": "Có lớp kim loại đồng màu đỏ bám lên bề mặt đinh sắt và lắng xuống đáy cốc; màu xanh lam của dung dịch CuSO4 nhạt dần chuyển sang màu xanh lục nhạt (FeSO4), không có bọt khí.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "irritant",
+      "safetyAlertVi": "Dung dịch muối đồng có thể gây kích ứng da và mắt.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 90–92",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#86d9b8",
+        "liquidOpacity": 0.48,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.42,
+        "precipitateColorHex": "#b85d30",
+        "smokeLevel": 0,
+        "temperatureC": 26.8,
+        "pH": 5.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_cu_agno3",
+    "reactantIds": ["cu_s", "agno3_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag v",
+      "phenomenonVi": "Xuất hiện tinh thể bạc (Ag) màu trắng xám sáng bám quanh dây đồng và lắng xuống đáy cốc; dung dịch không màu chuyển dần sang màu xanh lam đặc trưng của Cu(NO3)2, không có bọt khí. Chứng tỏ Cu hoạt động hóa học mạnh hơn Ag.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Silver nitrate có tính ăn mòn và làm ố đen da; cầm dây đồng bằng panh sạch.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 93",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#38bdf8",
+        "liquidOpacity": 0.52,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.46,
+        "precipitateColorHex": "#cbd5e1",
+        "smokeLevel": 0,
+        "temperatureC": 26.2,
+        "pH": 5.4,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_cao_water",
+    "reactantIds": ["cao_s", "water_l"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CaO + H2O -> Ca(OH)2",
+      "phenomenonVi": "Vôi sống (calcium oxide) phản ứng mãnh liệt với nước tạo thành dung dịch calcium hydroxide đục trắng, tỏa nhiệt rất mạnh làm tăng nhanh nhiệt độ nước và bốc hơi nhẹ (pH kiềm mạnh ~ 12,2).",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Phản ứng tôi vôi tỏa nhiệt rất lớn và tạo dung dịch kiềm ăn mòn; không ghé mặt sát cốc.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 45",
+      "targetVisual": {
+        "liquidLevel": 0.56,
+        "liquidColorHex": "#f1f5f9",
+        "liquidOpacity": 0.62,
+        "bubbleRate": 0.18,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.3,
+        "precipitateColorHex": "#f8fafc",
+        "smokeLevel": 0.32,
+        "temperatureC": 52.5,
+        "pH": 12.2,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_cuo_hcl",
+    "reactantIds": ["cuo_s", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CuO + 2HCl -> CuCl2 + H2O",
+      "phenomenonVi": "Bột đen copper(II) oxide tan dần trong dung dịch hydrochloric acid tạo dung dịch copper(II) chloride màu xanh lục lam trong suốt, không có bọt khí (bật đèn cồn đun nhẹ giúp phản ứng xảy ra nhanh hơn rõ rệt).",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Hydrochloric acid có tính ăn mòn; cẩn thận nếu bật đèn cồn đun nóng để tăng tốc phản ứng.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 45",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#0ea5a4",
+        "liquidOpacity": 0.58,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.04,
+        "precipitateColorHex": "#262626",
+        "smokeLevel": 0.04,
+        "temperatureC": 27.5,
+        "pH": 3.5,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_cuo_h2so4",
+    "reactantIds": ["cuo_s", "h2so4_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CuO + H2SO4 -> CuSO4 + H2O",
+      "phenomenonVi": "Bột đen copper(II) oxide tan dần trong sulfuric acid loãng tạo dung dịch copper(II) sulfate màu xanh lam đặc trưng, không có bọt khí (đun nhẹ bằng đèn cồn làm tăng nhanh tốc độ phản ứng).",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Sulfuric acid có tính ăn mòn; đeo kính bảo hộ khi thao tác và đun nóng.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 45",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#1d8fe1",
+        "liquidOpacity": 0.56,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.04,
+        "precipitateColorHex": "#262626",
+        "smokeLevel": 0.04,
+        "temperatureC": 27.8,
+        "pH": 3.8,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_fe2o3_hcl",
+    "reactantIds": ["fe2o3_s", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Fe2O3 + 6HCl -> 2FeCl3 + 3H2O",
+      "phenomenonVi": "Bột đỏ nâu iron(III) oxide tan dần trong hydrochloric acid tạo dung dịch iron(III) chloride màu vàng nâu đặc trưng, không sinh khí (đun nóng nhẹ giúp hòa tan nhanh hơn).",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Hydrochloric acid có tính ăn mòn; nếu đun nóng cần đun lửa nhỏ nơi thoáng khí.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 45",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#d97706",
+        "liquidOpacity": 0.64,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.06,
+        "precipitateColorHex": "#9a3412",
+        "smokeLevel": 0.04,
+        "temperatureC": 27.4,
+        "pH": 2.8,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_mgo_hcl",
+    "reactantIds": ["mgo_s", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "MgO + 2HCl -> MgCl2 + H2O",
+      "phenomenonVi": "Bột trắng magnesium oxide tan dần trong hydrochloric acid tạo dung dịch magnesium chloride trong suốt, không sủi bọt khí và tỏa nhiệt nhẹ.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Hydrochloric acid có tính ăn mòn; tránh để dính vào da và mắt.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 45",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#eaf6ff",
+        "liquidOpacity": 0.22,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.04,
+        "temperatureC": 29.5,
+        "pH": 5.8,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_h2o2_mno2",
+    "reactantIds": ["h2o2_aq", "mno2_s"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "2H2O2 -> 2H2O + O2 ^",
+      "phenomenonVi": "Khi thêm chất xúc tác bột đen manganese(IV) oxide (MnO2), dung dịch hydrogen peroxide (H2O2) phân hủy cực nhanh, sủi bọt khí oxygen (O2) dữ dội và tỏa nhiệt; chất xúc tác MnO2 lắng ở đáy cốc không bị tiêu hao.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "irritant",
+      "safetyAlertVi": "Phản ứng giải phóng khí O2 rất nhanh và tỏa nhiệt; không đậy kín miệng cốc.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 33",
+      "targetVisual": {
+        "liquidLevel": 0.62,
+        "liquidColorHex": "#cbd5e1",
+        "liquidOpacity": 0.42,
+        "bubbleRate": 0.96,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.22,
+        "precipitateColorHex": "#1e293b",
+        "smokeLevel": 0.28,
+        "temperatureC": 39.4,
+        "pH": 6.8,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_ethanol_acetic_ester",
+    "reactantIds": ["c2h5oh_l", "vinegar_aq"],
+    "requiresHeat": true,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CH3COOH + C2H5OH -> CH3COOC2H5 + H2O",
+      "phenomenonVi": "Phản ứng ester hóa (điều kiện bắt buộc: đun nóng + xúc tác H2SO4 đặc): Ethylic alcohol tác dụng với acetic acid tạo ethyl acetate không màu, nổi lớp trên bề mặt và có mùi thơm đặc trưng của hoa quả.",
+      "thermalStatus": "endothermic",
+      "ghsLevel": "flammable",
+      "safetyAlertVi": "Cần đun nóng nhẹ với xúc tác H2SO4 đặc; ethylic alcohol dễ bắt lửa nên đun cách thủy an toàn.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 125–126",
+      "requiresHeat": true,
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#fef3c7",
+        "liquidOpacity": 0.34,
+        "bubbleRate": 0.14,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.26,
+        "temperatureC": 68.0,
+        "pH": 5.2,
+        "burnerOn": true,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_glucose_tollens_silver_mirror",
+    "reactantIds": ["c6h12o6_aq", "tollens_aq"],
+    "requiresHeat": true,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "C6H12O6 + Ag2O -> C6H12O7 + 2Ag v",
+      "phenomenonVi": "Khi đun nóng nhẹ dung dịch glucose với thuốc thử Tollens (AgNO3 trong dung dịch NH3), xuất hiện lớp bạc (Ag) sáng bóng như gương bám trên thành và đáy cốc (phản ứng tráng bạc).",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Đun nhẹ ở 60–70°C, tránh hít hơi NH3 và tránh để dung dịch AgNO3 dính lên da.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 132",
+      "requiresHeat": true,
+      "targetVisual": {
+        "liquidLevel": 0.58,
+        "liquidColorHex": "#cbd5e1",
+        "liquidOpacity": 0.54,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.52,
+        "precipitateColorHex": "#e2e8f0",
+        "smokeLevel": 0.2,
+        "temperatureC": 65.0,
+        "pH": 9.2,
+        "burnerOn": true,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_glucose_agno3_bare_no_reaction",
+    "reactantIds": ["c6h12o6_aq", "agno3_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "no_reaction",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Không xảy ra phản ứng tráng bạc với dung dịch AgNO3 trung tính. Theo SGK KHTN 9 (tr. 132), cần dùng thuốc thử Tollens (dung dịch AgNO3 trong NH3) kết hợp đun nóng nhẹ.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Dung dịch AgNO3 gây ăn mòn và làm ố đen da dưới ánh sáng.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 132",
+      "targetVisual": {
+        "liquidLevel": 0.56,
+        "liquidColorHex": "#eef5fa",
+        "liquidOpacity": 0.22,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 6.2,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_starch_iodine",
+    "reactantIds": ["starch_aq", "i2_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Dung dịch hồ tinh bột lập tức chuyển sang màu xanh tím đậm đặc trưng khi nhỏ dung dịch iodine (I2) — phản ứng màu đặc hiệu dùng nhận biết tinh bột; không có bọt khí hay kết tủa.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "Thí nghiệm an toàn; tránh để dung dịch iodine rơi ra quần áo vì gây vết ố nâu.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 136",
+      "targetVisual": {
+        "liquidLevel": 0.58,
+        "liquidColorHex": "#1e1b6e",
+        "liquidOpacity": 0.86,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 6.8,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_feso4_naoh",
+    "reactantIds": ["feso4_aq", "naoh_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "FeSO4 + 2NaOH -> Fe(OH)2 v + Na2SO4",
+      "phenomenonVi": "Xuất hiện kết tủa màu trắng xanh nhạt của iron(II) hydroxide Fe(OH)2 lắng dần xuống đáy cốc; không có bọt khí thoát ra.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Sodium hydroxide có tính ăn mòn da và mắt.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#bbf7d0",
+        "liquidOpacity": 0.64,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.76,
+        "precipitateColorHex": "#6ee7b7",
+        "smokeLevel": 0,
+        "temperatureC": 25.6,
+        "pH": 9.4,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_al2so43_naoh",
+    "reactantIds": ["al2so43_aq", "naoh_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "Al2(SO4)3 + 6NaOH -> 2Al(OH)3 v + 3Na2SO4",
+      "phenomenonVi": "Xuất hiện kết tủa keo màu trắng của aluminium hydroxide Al(OH)3 lơ lửng và lắng xuống đáy cốc; không có bọt khí.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Sodium hydroxide là base mạnh gây ăn mòn; đeo kính bảo hộ.",
+      "sgkRef": "KHTN 8 - KNTT, tr. 50",
+      "targetVisual": {
+        "liquidLevel": 0.6,
+        "liquidColorHex": "#f1f5f9",
+        "liquidOpacity": 0.7,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.74,
+        "precipitateColorHex": "#f8fafc",
+        "smokeLevel": 0,
+        "temperatureC": 25.5,
+        "pH": 9.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_caco3_thermal_decomp",
+    "reactantIds": ["caco3_s"],
+    "requiresHeat": true,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CaCO3 -> CaO + CO2 ^",
+      "phenomenonVi": "Khi nung nóng mạnh ở nhiệt độ cao, đá vôi (CaCO3) bị nhiệt phân tạo vôi sống (CaO) màu trắng và giải phóng khí carbon dioxide (CO2).",
+      "thermalStatus": "endothermic",
+      "ghsLevel": "irritant",
+      "safetyAlertVi": "Phản ứng nung vôi cần nhiệt độ cao; không chạm vào dụng cụ đang nóng.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 149",
+      "requiresHeat": true,
+      "targetVisual": {
+        "liquidLevel": 0.14,
+        "liquidColorHex": "#e2e8f0",
+        "liquidOpacity": 0.16,
+        "bubbleRate": 0.35,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.32,
+        "precipitateColorHex": "#f8fafc",
+        "smokeLevel": 0.36,
+        "temperatureC": 85.0,
+        "pH": null,
+        "burnerOn": true,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_vinegar_naoh",
+    "reactantIds": ["vinegar_aq", "naoh_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "chemical",
+      "tier": "tier1_sgk_verified",
+      "equationLatex": "CH3COOH + NaOH -> CH3COONa + H2O",
+      "phenomenonVi": "Acetic acid bị trung hòa bởi dung dịch sodium hydroxide tạo muối sodium acetate tan; dung dịch trong suốt, không sủi bọt và tỏa nhiệt nhẹ.",
+      "thermalStatus": "exothermic",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Sodium hydroxide là base ăn mòn mạnh; không để dính da hoặc mắt.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 125",
+      "targetVisual": {
+        "liquidLevel": 0.58,
+        "liquidColorHex": "#f4eed6",
+        "liquidOpacity": 0.25,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.04,
+        "temperatureC": 29.4,
+        "pH": 7.6,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_cu_hcl",
+    "reactantIds": ["cu_s", "hcl_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "no_reaction",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Không có phản ứng hóa học xảy ra. Mảnh đồng (Cu) giữ nguyên màu đỏ cam ở đáy cốc, dung dịch hydrochloric acid vẫn trong suốt và không có bọt khí vì Cu đứng sau H trong dãy hoạt động hóa học của kim loại.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Dù không xảy ra phản ứng, hydrochloric acid vẫn có tính ăn mòn cao.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 92–93",
+      "targetVisual": {
+        "liquidLevel": 0.46,
+        "liquidColorHex": "#e6f4ff",
+        "liquidOpacity": 0.22,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.16,
+        "precipitateColorHex": "#c86d3b",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 1.4,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_cu_h2so4",
+    "reactantIds": ["cu_s", "h2so4_aq"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "no_reaction",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Không có phản ứng hóa học xảy ra. Đồng (Cu) đứng sau hydrogen trong dãy hoạt động hóa học nên không phản ứng với dung dịch sulfuric acid loãng.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "corrosive",
+      "safetyAlertVi": "Sulfuric acid loãng vẫn có tính ăn mòn da và mắt.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 92–93",
+      "targetVisual": {
+        "liquidLevel": 0.46,
+        "liquidColorHex": "#edf7ff",
+        "liquidOpacity": 0.22,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.16,
+        "precipitateColorHex": "#c86d3b",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 1.3,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_zn_water",
+    "reactantIds": ["zn_s", "water_l"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "no_reaction",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Không có phản ứng hóa học xảy ra ở nhiệt độ thường. Kẽm (Zn) không phản ứng với nước nguội, hạt kẽm nằm yên dưới đáy cốc và không có bọt khí.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "An toàn ở điều kiện phòng thí nghiệm thường.",
+      "sgkRef": "KHTN 9 - KNTT, tr. 93",
+      "targetVisual": {
+        "liquidLevel": 0.46,
+        "liquidColorHex": "#d8f0ff",
+        "liquidOpacity": 0.2,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.16,
+        "precipitateColorHex": "#94a3b8",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_coca_mentos",
+    "reactantIds": ["coca_cola", "mentos_s"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "physical",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Biến đổi vật lý (không có phương trình hóa học): Hàng nghìn vi lỗ trên vỏ kẹo Mentos tạo tâm mầm (nucleation sites) khiến khí CO2 hòa tan sẵn trong Coca-Cola thoát ra đột ngột, sủi bọt cực mạnh.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "An toàn về hóa chất nhưng cột bọt khí CO2 phun trào rất nhanh; không ghé mặt sát miệng cốc.",
+      "sgkRef": "KHTN 8 - KNTT, Phân biệt biến đổi vật lý và hóa học",
+      "targetVisual": {
+        "liquidLevel": 0.72,
+        "liquidColorHex": "#3b1c0e",
+        "liquidOpacity": 0.85,
+        "bubbleRate": 1.0,
+        "bubbleColorHex": "#e7ccb0",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0.34,
+        "temperatureC": 24.4,
+        "pH": 2.8,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_nacl_water",
+    "reactantIds": ["nacl_s", "water_l"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "physical",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Biến đổi vật lý (hòa tan): Muối ăn (NaCl) tan hoàn toàn trong nước tạo thành dung dịch đồng nhất trong suốt, pH trung tính 7,0, không tạo chất mới.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "Thí nghiệm hòa tan an toàn cho học sinh KHTN 6.",
+      "sgkRef": "KHTN 6 - KNTT, tr. 58–59",
+      "targetVisual": {
+        "liquidLevel": 0.56,
+        "liquidColorHex": "#dff2ff",
+        "liquidOpacity": 0.22,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_sugar_water",
+    "reactantIds": ["sugar_s", "water_l"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "physical",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Biến đổi vật lý (hòa tan): Đường ăn (saccharose) tan hoàn toàn trong nước tạo dung dịch đồng nhất trong suốt, không có phản ứng hóa học.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "Thí nghiệm hòa tan an toàn cho học sinh KHTN 6.",
+      "sgkRef": "KHTN 6 - KNTT, tr. 58–59",
+      "targetVisual": {
+        "liquidLevel": 0.56,
+        "liquidColorHex": "#eef7ff",
+        "liquidOpacity": 0.23,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_caco3_water",
+    "reactantIds": ["caco3_s", "water_l"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "physical",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Biến đổi vật lý (không tan): Bột đá vôi (CaCO3) không tan trong nước, tạo hỗn hợp huyền phù đục và lắng dần xuống đáy cốc.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "Thí nghiệm phân biệt chất tan và không tan an toàn.",
+      "sgkRef": "KHTN 6 - KNTT, tr. 58–59",
+      "targetVisual": {
+        "liquidLevel": 0.54,
+        "liquidColorHex": "#e2e8f0",
+        "liquidOpacity": 0.52,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.48,
+        "precipitateColorHex": "#e7e5e4",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 7.2,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_oil_water",
+    "reactantIds": ["cooking_oil_l", "water_l"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "physical",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Biến đổi vật lý (hỗn hợp tách lớp): Dầu ăn không tan trong nước và nhẹ hơn nước nên nổi thành lớp màu vàng phía trên, có thể tách bằng phương pháp chiết.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "Thí nghiệm tách chất bằng phương pháp chiết an toàn.",
+      "sgkRef": "KHTN 6 - KNTT, tr. 61–62",
+      "targetVisual": {
+        "liquidLevel": 0.62,
+        "liquidColorHex": "#eab308",
+        "liquidOpacity": 0.58,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0,
+        "precipitateColorHex": "#ffffff",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  },
+  {
+    "id": "rule_sand_water",
+    "reactantIds": ["sand_s", "water_l"],
+    "requiresHeat": false,
+    "result": {
+      "kind": "physical",
+      "tier": "tier1_sgk_verified",
+      "phenomenonVi": "Biến đổi vật lý (huyền phù): Đất/cát không tan trong nước, làm nước vẩn đục rồi lắng xuống đáy cốc; có thể tách sạch bằng phễu lọc và giấy lọc.",
+      "thermalStatus": "neutral",
+      "ghsLevel": "safe",
+      "safetyAlertVi": "Thí nghiệm lọc nước đục an toàn cho học sinh KHTN 6.",
+      "sgkRef": "KHTN 6 - KNTT, tr. 61",
+      "targetVisual": {
+        "liquidLevel": 0.56,
+        "liquidColorHex": "#c2a27a",
+        "liquidOpacity": 0.68,
+        "bubbleRate": 0,
+        "bubbleColorHex": "#ffffff",
+        "precipitateAmount": 0.58,
+        "precipitateColorHex": "#a17a4d",
+        "smokeLevel": 0,
+        "temperatureC": 25.0,
+        "pH": 7.0,
+        "burnerOn": false,
+        "progress": 100
+      }
+    }
+  }
+]

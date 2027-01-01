@@ -1,0 +1,33 @@
+# Environment & secrets (KHÔNG BAO GIỜ commit lên GitHub)
+.env
+.env.local
+.env.*.local
+backend/.env
+web-app/.env.local
+
+# Node / Frontend
+node_modules/
+web-app/node_modules/
+web-app/dist/
+*.log
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Data Pipeline Caches & Raw PDF Scans
+data-pipeline/cache/
+data-pipeline/raw_sgk/*.pdf
+.chrome-bench-profile*/
+**/.chrome-bench-profile*/
+web-app/.vercel/
+.vercel/
+releases/*.apk
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

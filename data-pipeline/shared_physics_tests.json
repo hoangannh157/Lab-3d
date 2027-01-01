@@ -1,0 +1,32 @@
+[
+  { "id": "p01_spring_zero", "lab": "spring", "input": { "massesGrams": [] }, "expected": { "weightN": 0, "deltaLCm": 0, "lengthCm": 10, "overLimit": false } },
+  { "id": "p02_spring_100g", "lab": "spring", "input": { "massesGrams": [100] }, "expected": { "weightN": 1, "deltaLCm": 2, "lengthCm": 12, "overLimit": false } },
+  { "id": "p03_spring_250g", "lab": "spring", "input": { "massesGrams": [50, 200] }, "expected": { "weightN": 2.5, "deltaLCm": 5, "lengthCm": 15, "overLimit": false } },
+  { "id": "p04_spring_500g_limit", "lab": "spring", "input": { "massesGrams": [500] }, "expected": { "weightN": 5, "deltaLCm": 10, "lengthCm": 20, "overLimit": false } },
+  { "id": "p05_spring_600g_overlimit", "lab": "spring", "input": { "massesGrams": [500, 100] }, "expected": { "weightN": 6, "overLimit": true } },
+
+  { "id": "p06_reflect_0", "lab": "reflection", "input": { "incidentAngleDeg": 0 }, "expected": { "reflectedAngleDeg": 0, "angleBetweenRaysDeg": 0, "grazingAngleDeg": 90 } },
+  { "id": "p07_reflect_30", "lab": "reflection", "input": { "incidentAngleDeg": 30 }, "expected": { "reflectedAngleDeg": 30, "angleBetweenRaysDeg": 60, "grazingAngleDeg": 60 } },
+  { "id": "p08_reflect_45", "lab": "reflection", "input": { "incidentAngleDeg": 45 }, "expected": { "reflectedAngleDeg": 45, "angleBetweenRaysDeg": 90, "grazingAngleDeg": 45 } },
+  { "id": "p09_reflect_70", "lab": "reflection", "input": { "incidentAngleDeg": 70 }, "expected": { "reflectedAngleDeg": 70, "angleBetweenRaysDeg": 140, "grazingAngleDeg": 20 } },
+
+  { "id": "p10_archimedes_wood_water", "lab": "archimedes", "input": { "materialId": "wood", "liquidId": "water" }, "expected": { "massG": 60, "weightN": 0.6, "floats": true, "submergedFraction": 0.6, "submergedVolumeCm3": 60, "buoyantForceN": 0.6, "springScaleReadingN": 0 } },
+  { "id": "p11_archimedes_wood_salt", "lab": "archimedes", "input": { "materialId": "wood", "liquidId": "salt_water" }, "expected": { "floats": true, "submergedFraction": 0.5, "submergedVolumeCm3": 50, "buoyantForceN": 0.6, "springScaleReadingN": 0 } },
+  { "id": "p12_archimedes_aluminum_water", "lab": "archimedes", "input": { "materialId": "aluminum", "liquidId": "water" }, "expected": { "massG": 135, "weightN": 1.35, "floats": false, "submergedFraction": 1, "buoyantForceN": 0.5, "springScaleReadingN": 0.85 } },
+  { "id": "p13_archimedes_iron_water", "lab": "archimedes", "input": { "materialId": "iron", "liquidId": "water" }, "expected": { "massG": 195, "weightN": 1.95, "floats": false, "buoyantForceN": 0.25, "springScaleReadingN": 1.7 } },
+  { "id": "p14_archimedes_copper_salt", "lab": "archimedes", "input": { "materialId": "copper", "liquidId": "salt_water" }, "expected": { "massG": 178, "weightN": 1.78, "floats": false, "buoyantForceN": 0.24, "springScaleReadingN": 1.54 } },
+
+  { "id": "p15_ohm_switch_open", "lab": "ohm", "input": { "voltageV": 12, "switchClosed": false, "circuitMode": "single", "r1Ohm": 6, "r2Ohm": 6, "rheostatOhm": 0 }, "expected": { "currentA": 0, "powerW": 0, "overcurrentWarning": false } },
+  { "id": "p16_ohm_single_6v_6ohm", "lab": "ohm", "input": { "voltageV": 6, "switchClosed": true, "circuitMode": "single", "r1Ohm": 6, "r2Ohm": 6, "rheostatOhm": 0 }, "expected": { "rLoadOhm": 6, "currentA": 1, "u1V": 6, "powerW": 6, "overcurrentWarning": false } },
+  { "id": "p17_ohm_series_12v", "lab": "ohm", "input": { "voltageV": 12, "switchClosed": true, "circuitMode": "series", "r1Ohm": 4, "r2Ohm": 8, "rheostatOhm": 0 }, "expected": { "rLoadOhm": 12, "currentA": 1, "u1V": 4, "u2V": 8, "powerW": 12, "overcurrentWarning": false } },
+  { "id": "p18_ohm_parallel_12v", "lab": "ohm", "input": { "voltageV": 12, "switchClosed": true, "circuitMode": "parallel", "r1Ohm": 12, "r2Ohm": 12, "rheostatOhm": 0 }, "expected": { "rLoadOhm": 6, "currentA": 2, "i1A": 1, "i2A": 1, "u1V": 12, "u2V": 12, "overcurrentWarning": false } },
+  { "id": "p19_ohm_overcurrent", "lab": "ohm", "input": { "voltageV": 12, "switchClosed": true, "circuitMode": "single", "r1Ohm": 2, "r2Ohm": 6, "rheostatOhm": 0 }, "expected": { "currentA": 6, "overcurrentWarning": true } },
+
+  { "id": "p20_refract_air_to_glass_30", "lab": "refraction", "input": { "incidentAngleDeg": 30, "n1": 1.0, "n2": 1.5 }, "expected": { "refractedAngleDeg": 19.4712, "totalInternalReflection": false } },
+  { "id": "p21_refract_air_to_water_45", "lab": "refraction", "input": { "incidentAngleDeg": 45, "n1": 1.0, "n2": 1.333 }, "expected": { "refractedAngleDeg": 32.0365, "totalInternalReflection": false } },
+  { "id": "p22_tir_glass_to_air_50", "lab": "refraction", "input": { "incidentAngleDeg": 50, "n1": 1.5, "n2": 1.0 }, "expected": { "refractedAngleDeg": null, "criticalAngleDeg": 41.8103, "totalInternalReflection": true } },
+
+  { "id": "p23_lens_real_2f", "lab": "lens", "input": { "focalLengthCm": 15, "objectDistanceCm": 30, "objectHeightCm": 4 }, "expected": { "imageDistanceCm": 30, "magnification": 1, "imageHeightCm": 4, "imageType": "real_inverted" } },
+  { "id": "p24_lens_virtual_inside_f", "lab": "lens", "input": { "focalLengthCm": 20, "objectDistanceCm": 10, "objectHeightCm": 4 }, "expected": { "imageDistanceCm": -20, "magnification": 2, "imageHeightCm": 8, "imageType": "virtual_upright" } },
+  { "id": "p25_lens_at_f_infinity", "lab": "lens", "input": { "focalLengthCm": 15, "objectDistanceCm": 15, "objectHeightCm": 4 }, "expected": { "imageDistanceCm": null, "imageType": "at_infinity" } }
+]

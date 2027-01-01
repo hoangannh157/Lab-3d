@@ -1,0 +1,8258 @@
+{
+  "instruments": [
+    {
+      "name": "Nguồn điện / Pin",
+      "cluster": "electricity",
+      "occurrences": 16,
+      "grades": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          11,
+          12,
+          165,
+          166,
+          167
+        ],
+        "7": [
+          96,
+          97,
+          98
+        ],
+        "8": [
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          109,
+          110,
+          111
+        ],
+        "9": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          47,
+          48,
+          49,
+          60,
+          61,
+          62,
+          63,
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Công tắc (Khóa K)",
+      "cluster": "electricity",
+      "occurrences": 8,
+      "grades": [
+        7,
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "7": [
+          96,
+          97,
+          98
+        ],
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "9": [
+          60,
+          61,
+          62,
+          63,
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Lực kế",
+      "cluster": "mechanics",
+      "occurrences": 8,
+      "grades": [
+        6,
+        7,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          160,
+          161
+        ],
+        "7": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          86,
+          87,
+          88,
+          89
+        ],
+        "8": [
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83
+        ]
+      }
+    },
+    {
+      "name": "Cân (Điện tử / Đòn)",
+      "cluster": "mechanics",
+      "occurrences": 7,
+      "grades": [
+        6,
+        7,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          20,
+          21,
+          154,
+          155,
+          156
+        ],
+        "7": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "8": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          73,
+          74,
+          75
+        ]
+      }
+    },
+    {
+      "name": "Dây dẫn điện",
+      "cluster": "electricity",
+      "occurrences": 7,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          102,
+          103,
+          104,
+          109,
+          110,
+          111
+        ],
+        "9": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "Đồng hồ đo thời gian / Cổng quang điện",
+      "cluster": "mechanics",
+      "occurrences": 7,
+      "grades": [
+        6,
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ],
+        "7": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          49,
+          50,
+          51,
+          52
+        ],
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "name": "Ampe kế",
+      "cluster": "electricity",
+      "occurrences": 6,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          91,
+          92,
+          93,
+          94,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "9": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt kế",
+      "cluster": "thermal",
+      "occurrences": 5,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "8": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "Vôn kế",
+      "cluster": "electricity",
+      "occurrences": 5,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          91,
+          92,
+          93,
+          94,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "9": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "name": "Biến trở",
+      "cluster": "electricity",
+      "occurrences": 4,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          91,
+          92,
+          93,
+          94,
+          99,
+          100,
+          101
+        ],
+        "9": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "name": "La bàn / Kim nam châm",
+      "cluster": "magnetism",
+      "occurrences": 4,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "Nam châm",
+      "cluster": "magnetism",
+      "occurrences": 4,
+      "grades": [
+        6,
+        7
+      ],
+      "pages_by_grade": {
+        "6": [
+          7,
+          8,
+          9,
+          10,
+          144,
+          145,
+          146
+        ],
+        "7": [
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      }
+    },
+    {
+      "name": "Thước đo chiều dài",
+      "cluster": "mechanics",
+      "occurrences": 4,
+      "grades": [
+        6,
+        7
+      ],
+      "pages_by_grade": {
+        "6": [
+          17,
+          18,
+          19,
+          151,
+          152,
+          153
+        ],
+        "7": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          82,
+          83,
+          84,
+          85
+        ]
+      }
+    },
+    {
+      "name": "Bình chia độ",
+      "cluster": "mechanics",
+      "occurrences": 3,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          17,
+          18,
+          19
+        ],
+        "8": [
+          59,
+          60,
+          61,
+          62,
+          63,
+          73,
+          74,
+          75
+        ]
+      }
+    },
+    {
+      "name": "Bóng đèn",
+      "cluster": "electricity",
+      "occurrences": 3,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94,
+          99,
+          100,
+          101
+        ],
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "Bóng đèn pin",
+      "cluster": "electricity",
+      "occurrences": 3,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          88,
+          89,
+          90,
+          102,
+          103,
+          104
+        ],
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Giá thí nghiệm",
+      "cluster": "mechanics",
+      "occurrences": 3,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          84,
+          85,
+          86,
+          87
+        ]
+      }
+    },
+    {
+      "name": "Thấu kính hội tụ",
+      "cluster": "optics",
+      "occurrences": 3,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "acquy",
+      "cluster": "electricity",
+      "occurrences": 3,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ],
+        "8": [
+          91,
+          92,
+          93,
+          94,
+          99,
+          100,
+          101
+        ]
+      }
+    },
+    {
+      "name": "màn chắn",
+      "cluster": "optics",
+      "occurrences": 3,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "điện kế",
+      "cluster": "electricity",
+      "occurrences": 3,
+      "grades": [
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "7": [
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "đèn pin",
+      "cluster": "electricity",
+      "occurrences": 3,
+      "grades": [
+        6,
+        7
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167,
+          168,
+          169,
+          170
+        ],
+        "7": [
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      }
+    },
+    {
+      "name": "Bản bán trụ bằng thuỷ tinh",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "name": "Bảng thí nghiệm có gắn tấm nhựa in vòng tròn chia độ",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "name": "Gương phẳng",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85
+        ]
+      }
+    },
+    {
+      "name": "Joulemeter (Oát kế / Nhiệt lượng kế)",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "name": "Nam châm điện",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "7": [
+          49,
+          50,
+          51,
+          52
+        ],
+        "9": [
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Nguồn sáng / Đèn chiếu tia",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "Nguồn điện (biến áp nguồn)",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "name": "Quả nặng / Gia trọng",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          151,
+          152,
+          153
+        ],
+        "8": [
+          76,
+          77,
+          78
+        ]
+      }
+    },
+    {
+      "name": "Thước dây",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          17,
+          18,
+          19,
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Thấu kính phân kì",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "name": "bình thuỷ tinh",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "8": [
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "bóng đèn sợi đốt",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        6,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ],
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "búa máy",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        6,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ],
+        "9": [
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "bảng chia độ",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "7": [
+          78,
+          79,
+          80,
+          81
+        ],
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "name": "bếp điện",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ],
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "chuông điện",
+      "cluster": "acoustics",
+      "occurrences": 2,
+      "grades": [
+        7,
+        8
+      ],
+      "pages_by_grade": {
+        "7": [
+          96,
+          97,
+          98
+        ],
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "name": "công tắc K",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          95,
+          96,
+          97,
+          98
+        ],
+        "9": [
+          72,
+          73,
+          74
+        ]
+      }
+    },
+    {
+      "name": "dây đàn",
+      "cluster": "acoustics",
+      "occurrences": 2,
+      "grades": [
+        6,
+        7
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ],
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "giá quang học đồng trục",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "loa",
+      "cluster": "acoustics",
+      "occurrences": 2,
+      "grades": [
+        6,
+        7
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ],
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "máy phát điện",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        6,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ],
+        "9": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86
+        ]
+      }
+    },
+    {
+      "name": "máy tính",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        6,
+        7
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ],
+        "7": [
+          64,
+          65,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "name": "mặt trống",
+      "cluster": "acoustics",
+      "occurrences": 2,
+      "grades": [
+        6,
+        7
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ],
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "pin mặt trời",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167,
+          173,
+          174,
+          175
+        ]
+      }
+    },
+    {
+      "name": "quạt điện",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ],
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "ròng rọc cố định",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        6,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          160,
+          161
+        ],
+        "9": [
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "ti vi",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ],
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "name": "xe lăn",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          144,
+          145,
+          146,
+          160,
+          161
+        ]
+      }
+    },
+    {
+      "name": "Điện nghiệm",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      }
+    },
+    {
+      "name": "Đèn 12 V - 21 W có khe cài bản chắn sáng",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "name": "Đèn cồn",
+      "cluster": "thermal",
+      "occurrences": 2,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "đinh ghim",
+      "cluster": "magnetism",
+      "occurrences": 2,
+      "grades": [
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "7": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "name": "đèn dây tóc",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Bình cầu",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "Bình hình trụ",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ]
+      }
+    },
+    {
+      "name": "Bình nhiệt lượng kế",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "name": "Bình tràn",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          73,
+          74,
+          75
+        ]
+      }
+    },
+    {
+      "name": "Bình xịt nước",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ]
+      }
+    },
+    {
+      "name": "Bóng đèn pin kèm đui 3 V",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "name": "Bút chì",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Bản bán trụ thủy tinh",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "name": "Bộ thí nghiệm mô hình máy phát điện xoay chiều",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Camera",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          49,
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Con lắc",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Con lắc đơn",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "Cuộn dây dẫn",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Cầu chì ống",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "name": "Cốc thủy tinh (Beaker)",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "Dây cao su",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Dây đốt",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "name": "Giá quang học",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "name": "Giá treo cố định",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Giác mút",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ]
+      }
+    },
+    {
+      "name": "Hộp làm bằng vật liệu cách âm",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Khay nhựa hoặc thuỷ tinh trong suốt đựng bột mịn",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Kính hiển vi",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          105,
+          106,
+          107,
+          108
+        ]
+      }
+    },
+    {
+      "name": "Kính lúp",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Kẹp bằng kim loại",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          88,
+          89,
+          90
+        ]
+      }
+    },
+    {
+      "name": "Kẹp giữ",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Lò xo",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "Lăng kính gắn trên giá",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Màn hứng chùm sáng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Máy khử rung tim",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          72,
+          73,
+          74
+        ]
+      }
+    },
+    {
+      "name": "Máy sấy tóc",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt kế dầu",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt kế hiện số",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt kế hồng ngoại",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt kế y tế dầu",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt kế y tế thuỷ ngân",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt kế y tế điện tử",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt kế đổi màu",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "name": "Phao nổi",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86
+        ]
+      }
+    },
+    {
+      "name": "Pit-tông",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ]
+      }
+    },
+    {
+      "name": "Que khuấy",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "name": "Que tăm",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Thanh nam châm vĩnh cửu",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Thanh nhựa cứng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          76,
+          77,
+          78
+        ]
+      }
+    },
+    {
+      "name": "Thước",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          49,
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Thước cuộn",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          17,
+          18,
+          19
+        ]
+      }
+    },
+    {
+      "name": "Thước cặp",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          17,
+          18,
+          19
+        ]
+      }
+    },
+    {
+      "name": "Thước kẹp",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          17,
+          18,
+          19
+        ]
+      }
+    },
+    {
+      "name": "Thước mét",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Thước đo độ dài",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "Tua-bin gió",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86
+        ]
+      }
+    },
+    {
+      "name": "Tấm bìa",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Tấm kính lọc sắc màu tím",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Tấm kính lọc sắc màu đỏ",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Tấm kính mỏng, phẳng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          82,
+          83,
+          84,
+          85
+        ]
+      }
+    },
+    {
+      "name": "Tấm nhựa phẳng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "name": "Tấm xốp mỏng có gắn bảng chia độ",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "name": "Tỉ trọng kế",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "Tốc kế",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          49,
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Vật sáng bằng kính mờ",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "Vật sáng bằng kính mờ hình chữ F",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "name": "bàn là điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "bình chân không",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "bình đun sử dụng năng lượng mặt trời",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          173,
+          174,
+          175
+        ]
+      }
+    },
+    {
+      "name": "bình đựng dung dịch muối copper(II) sulfate",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          95,
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "bóng đèn pin Đ",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          95,
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "bếp gas",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ]
+      }
+    },
+    {
+      "name": "chuông",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ]
+      }
+    },
+    {
+      "name": "chuông đồng hồ",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "chậu thuỷ tinh",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "cuộn dây dẫn có hai đèn LED",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "name": "cánh quạt",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ]
+      }
+    },
+    {
+      "name": "cân Rô-béc-van",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "name": "cân lò xo",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          151,
+          152,
+          153
+        ]
+      }
+    },
+    {
+      "name": "cân y tế",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "name": "cân đòn",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "name": "cây sáo",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "công tơ điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "công tắc bằng kim loại đàn hồi",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "công tắc điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "cần gõ chuông",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "cầu chì",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "name": "cầu dao tự động",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "name": "cốc",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "cốc nhựa",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      }
+    },
+    {
+      "name": "dụng cụ sắc nhọn",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "name": "dụng cụ thuỷ tinh",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "name": "ghim giấy bằng sắt",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "giá gắn lò xo lá tròn có dây kéo",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          144,
+          145,
+          146
+        ]
+      }
+    },
+    {
+      "name": "hộp thuỷ tinh hoặc nhựa cứng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          160,
+          161
+        ]
+      }
+    },
+    {
+      "name": "hộp đựng đồng hồ báo thức",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "khay đựng cồn",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "kim khâu",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      }
+    },
+    {
+      "name": "loa tivi",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ]
+      }
+    },
+    {
+      "name": "lò xo xoắn",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          151,
+          152,
+          153
+        ]
+      }
+    },
+    {
+      "name": "micrô",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          64,
+          65,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "name": "miếng xốp mỏng",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      }
+    },
+    {
+      "name": "màng loa",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ]
+      }
+    },
+    {
+      "name": "máy dao động kí",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          64,
+          65,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "name": "máy vi tính",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ]
+      }
+    },
+    {
+      "name": "mạt sắt",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      }
+    },
+    {
+      "name": "nam châm hình chữ U",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          86,
+          87,
+          88,
+          89
+        ]
+      }
+    },
+    {
+      "name": "nguồn laser",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "name": "nguồn nhiệt",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "name": "nút bấm chuông",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "nồi cơm điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "phễu rót nước",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          160,
+          161
+        ]
+      }
+    },
+    {
+      "name": "quạt máy",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      }
+    },
+    {
+      "name": "quả chuông",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "rơle",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "name": "sợi dây hợp kim Nicrom",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          95,
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "thanh kim loại",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "thanh thép đàn hồi AB",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "thước thép",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          64,
+          65,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "name": "thỏi than",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          95,
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "trống",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          64,
+          65,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "name": "tấm cản hình chữ nhật",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          160,
+          161
+        ]
+      }
+    },
+    {
+      "name": "tấm nhựa trong mỏng",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      }
+    },
+    {
+      "name": "van xả nước",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          160,
+          161
+        ]
+      }
+    },
+    {
+      "name": "xe nâng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "name": "Âm thoa & Búa cao su",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "ô tô",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ]
+      }
+    },
+    {
+      "name": "Điôt phát quang",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "name": "Điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "name": "Đèn LED",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Đèn chiếu sáng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "name": "Đèn chiếu ánh sáng trắng có khe hẹp",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Đèn điện dây tóc",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117
+        ]
+      }
+    },
+    {
+      "name": "Đũa nhựa",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          84,
+          85,
+          86,
+          87
+        ]
+      }
+    },
+    {
+      "name": "Đũa thủy tinh",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          84,
+          85,
+          86,
+          87
+        ]
+      }
+    },
+    {
+      "name": "Đồng hồ bấm giây cơ học hoặc điện tử",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          49,
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Đồng hồ để bàn nhỏ",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "điện thoại",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          64,
+          65,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "name": "điện trở R",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          95,
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "điốt",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "name": "điốt phát quang",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "name": "đoạn dây mảnh",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          160,
+          161
+        ]
+      }
+    },
+    {
+      "name": "đàn",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "đàn ghita",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          64,
+          65,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "name": "đèn huỳnh quang",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "đèn tạo chùm sáng hẹp",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          78,
+          79,
+          80,
+          81
+        ]
+      }
+    },
+    {
+      "name": "đèn điốt phát quang Đ",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          95,
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    {
+      "name": "đũa",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "name": "đường ray",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          160,
+          161
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ báo thức",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ bấm giây điện tử",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ cát",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ mặt trời",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ quả lắc",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ treo trên tường",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          165,
+          166,
+          167
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ treo tường",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ đeo tay",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ điện tử",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "name": "đồng hồ đo điện đa năng",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "name": "động cơ điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          91,
+          92,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "name": "động cơ điện một chiều",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Ống chỉ",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Ống thuỷ tinh",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ]
+      }
+    },
+    {
+      "name": "ống hút",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          162,
+          163,
+          164
+        ]
+      }
+    }
+  ],
+  "quantities": [
+    {
+      "name": "khối lượng",
+      "symbol": "m",
+      "unit": "g",
+      "cluster": "mechanics",
+      "occurrences": 10,
+      "grades": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          20,
+          21,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156
+        ],
+        "7": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "8": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          73,
+          74,
+          75,
+          109,
+          110,
+          111
+        ],
+        "9": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "Cường độ dòng điện",
+      "symbol": "I",
+      "unit": "A",
+      "cluster": "electricity",
+      "occurrences": 7,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Hiệu điện thế",
+      "symbol": "U",
+      "unit": "V",
+      "cluster": "electricity",
+      "occurrences": 7,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "thời gian",
+      "symbol": "t",
+      "unit": "s",
+      "cluster": "mechanics",
+      "occurrences": 7,
+      "grades": [
+        6,
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          22,
+          23
+        ],
+        "7": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "9": [
+          21,
+          22,
+          23,
+          24,
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "tốc độ",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 7,
+      "grades": [
+        6,
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          160,
+          161
+        ],
+        "7": [
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "9": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "góc tới",
+      "symbol": "i",
+      "unit": "o",
+      "cluster": "optics",
+      "occurrences": 6,
+      "grades": [
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "7": [
+          78,
+          79,
+          80,
+          81
+        ],
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Thể tích",
+      "symbol": "None",
+      "unit": "m³",
+      "cluster": "mechanics",
+      "occurrences": 5,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          17,
+          18,
+          19
+        ],
+        "8": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          73,
+          74,
+          75,
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "góc khúc xạ",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "optics",
+      "occurrences": 5,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt độ",
+      "symbol": "t",
+      "unit": "°C",
+      "cluster": "thermal",
+      "occurrences": 4,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27,
+          173,
+          174,
+          175
+        ],
+        "8": [
+          109,
+          110,
+          111,
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "Quãng đường",
+      "symbol": "s",
+      "unit": "km",
+      "cluster": "mechanics",
+      "occurrences": 4,
+      "grades": [
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "7": [
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "name": "điện trở",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "electricity",
+      "occurrences": 4,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Chiều dài",
+      "symbol": "l",
+      "unit": "m",
+      "cluster": "mechanics",
+      "occurrences": 3,
+      "grades": [
+        6,
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          17,
+          18,
+          19
+        ],
+        "7": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "9": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "name": "Khối lượng riêng",
+      "symbol": "D",
+      "unit": "kg/m³",
+      "cluster": "mechanics",
+      "occurrences": 3,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "Lực",
+      "symbol": "F",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 3,
+      "grades": [
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "8": [
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83
+        ],
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "name": "Tiêu cự",
+      "symbol": "f",
+      "unit": "cm",
+      "cluster": "optics",
+      "occurrences": 3,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "trọng lượng",
+      "symbol": "P",
+      "unit": "N",
+      "cluster": "mechanics",
+      "occurrences": 3,
+      "grades": [
+        6,
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          154,
+          155,
+          156
+        ],
+        "8": [
+          56,
+          57,
+          58
+        ],
+        "9": [
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "name": "tần số",
+      "symbol": "None",
+      "unit": "Hz",
+      "cluster": "acoustics",
+      "occurrences": 3,
+      "grades": [
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "7": [
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71
+        ],
+        "9": [
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "name": "Động năng",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 3,
+      "grades": [
+        6,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ],
+        "9": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "Chiết suất",
+      "symbol": "n",
+      "unit": "None",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Năng lượng",
+      "symbol": "E",
+      "unit": "J",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          162,
+          163,
+          164,
+          171,
+          172
+        ]
+      }
+    },
+    {
+      "name": "Năng lượng nhiệt",
+      "symbol": "None",
+      "unit": "J",
+      "cluster": "thermal",
+      "occurrences": 2,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          171,
+          172
+        ],
+        "8": [
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "name": "Năng lượng ánh sáng",
+      "symbol": "None",
+      "unit": "J",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170,
+          171,
+          172
+        ]
+      }
+    },
+    {
+      "name": "Năng lượng điện",
+      "symbol": "None",
+      "unit": "J",
+      "cluster": "electricity",
+      "occurrences": 2,
+      "grades": [
+        6,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          171,
+          172
+        ],
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Thế năng",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        6,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ],
+        "9": [
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "góc phản xạ",
+      "symbol": "i'",
+      "unit": "o",
+      "cluster": "optics",
+      "occurrences": 2,
+      "grades": [
+        7,
+        9
+      ],
+      "pages_by_grade": {
+        "7": [
+          78,
+          79,
+          80,
+          81
+        ],
+        "9": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "name": "Áp suất",
+      "symbol": "p",
+      "unit": "Pa",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ]
+      }
+    },
+    {
+      "name": "Độ cao",
+      "symbol": "h",
+      "unit": "m",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "Chiết suất tuyệt đối",
+      "symbol": "n",
+      "unit": "None",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "name": "Chiết suất tỉ đối",
+      "symbol": "n21",
+      "unit": "None",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "name": "Chiều cao của vật",
+      "symbol": "h",
+      "unit": "mm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "Chiều cao của ảnh",
+      "symbol": "h'",
+      "unit": "mm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "Công",
+      "symbol": "A",
+      "unit": "J",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "name": "Công suất",
+      "symbol": "P",
+      "unit": "W",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "name": "Công suất điện",
+      "symbol": "P",
+      "unit": "W",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Cơ năng",
+      "symbol": "W_c",
+      "unit": "J",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "Diện tích bị ép",
+      "symbol": "S",
+      "unit": "m²",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Góc",
+      "symbol": "alpha",
+      "unit": "",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "name": "Góc chiết quang",
+      "symbol": "A",
+      "unit": "độ",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Góc lệch",
+      "symbol": "D",
+      "unit": "độ",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "name": "Góc trông vật",
+      "symbol": "alpha",
+      "unit": "None",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Góc trông ảnh",
+      "symbol": "beta",
+      "unit": "None",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Góc tới hạn phản xạ toàn phần",
+      "symbol": "i_th",
+      "unit": "độ",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          30,
+          31,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "name": "Hoá năng",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Khoảng cách an toàn",
+      "symbol": "None",
+      "unit": "m",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "name": "Khoảng cách giữa hai vị trí của thấu kính cho ảnh rõ nét trên màn chắn",
+      "symbol": "l",
+      "unit": "mm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "Khoảng cách giữa vật và màn chắn",
+      "symbol": "L",
+      "unit": "mm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "Khoảng cách từ vật tới thấu kính",
+      "symbol": "d",
+      "unit": "cm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Khoảng cách từ vật đến quang tâm thấu kính",
+      "symbol": "d",
+      "unit": "m",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "name": "Khoảng cách từ vật đến thấu kính",
+      "symbol": "d",
+      "unit": "mm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "Khoảng cách từ ảnh tới thấu kính",
+      "symbol": "d'",
+      "unit": "cm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Khoảng cách từ ảnh đến thấu kính",
+      "symbol": "d'",
+      "unit": "mm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "name": "Lực ma sát",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          157,
+          158,
+          159
+        ]
+      }
+    },
+    {
+      "name": "Lực ma sát nghỉ",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          157,
+          158,
+          159
+        ]
+      }
+    },
+    {
+      "name": "Lực ma sát trượt",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          157,
+          158,
+          159
+        ]
+      }
+    },
+    {
+      "name": "Lực đẩy",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          157,
+          158,
+          159
+        ]
+      }
+    },
+    {
+      "name": "Lực đẩy Archimedes",
+      "symbol": "FA",
+      "unit": "N",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          73,
+          74,
+          75
+        ]
+      }
+    },
+    {
+      "name": "Moment lực",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          76,
+          77,
+          78
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt dung riêng",
+      "symbol": "c",
+      "unit": "J/(kg.K)",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "name": "Nhiệt năng",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Năng lượng âm",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Năng suất phân li",
+      "symbol": "varepsilon",
+      "unit": "None",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Số bội giác",
+      "symbol": "G",
+      "unit": "None",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Thân nhiệt",
+      "symbol": "None",
+      "unit": "°C",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117
+        ]
+      }
+    },
+    {
+      "name": "Thế năng trọng trường",
+      "symbol": "W_t",
+      "unit": "J",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "name": "Trọng lượng riêng",
+      "symbol": "d",
+      "unit": "N/m³",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          56,
+          57,
+          58
+        ]
+      }
+    },
+    {
+      "name": "Trọng lượng riêng của chất lỏng",
+      "symbol": "d",
+      "unit": "N/m³",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          73,
+          74,
+          75
+        ]
+      }
+    },
+    {
+      "name": "Trọng lực",
+      "symbol": "P",
+      "unit": "N",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          73,
+          74,
+          75
+        ]
+      }
+    },
+    {
+      "name": "Tốc độ ánh sáng trong chân không",
+      "symbol": "c",
+      "unit": "m/s",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "name": "Tốc độ ánh sáng trong môi trường",
+      "symbol": "v",
+      "unit": "m/s",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "name": "biên độ dao động",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          64,
+          65,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "name": "chiều cao",
+      "symbol": "None",
+      "unit": "m",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "name": "chiều dài ban đầu của lò xo",
+      "symbol": "l_0",
+      "unit": "cm",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          151,
+          152,
+          153
+        ]
+      }
+    },
+    {
+      "name": "chiều dài của lò xo khi bị dãn",
+      "symbol": "l",
+      "unit": "cm",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          151,
+          152,
+          153
+        ]
+      }
+    },
+    {
+      "name": "tiết diện",
+      "symbol": "S",
+      "unit": "m²",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "name": "Áp lực",
+      "symbol": "F",
+      "unit": "N",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "name": "Áp suất chất lỏng",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ]
+      }
+    },
+    {
+      "name": "Áp suất khí quyển",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ]
+      }
+    },
+    {
+      "name": "Điện năng",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          168,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "name": "Điện trở tương đương",
+      "symbol": "R_{tđ}",
+      "unit": "Ω",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "name": "Điện tích dương",
+      "symbol": "+",
+      "unit": "None",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          84,
+          85,
+          86,
+          87
+        ]
+      }
+    },
+    {
+      "name": "Điện tích âm",
+      "symbol": "-",
+      "unit": "None",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          84,
+          85,
+          86,
+          87
+        ]
+      }
+    },
+    {
+      "name": "Độ cao của vật",
+      "symbol": "h",
+      "unit": "cm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Độ cao của ảnh",
+      "symbol": "h'",
+      "unit": "cm",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "name": "Độ dày",
+      "symbol": "d",
+      "unit": "m",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          17,
+          18,
+          19
+        ]
+      }
+    },
+    {
+      "name": "Độ lớn của lực",
+      "symbol": "None",
+      "unit": "N",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          147,
+          148,
+          149,
+          150
+        ]
+      }
+    },
+    {
+      "name": "điện trở suất",
+      "symbol": "ρ",
+      "unit": "Ωm",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "name": "độ dãn của lò xo",
+      "symbol": "Delta l",
+      "unit": "mm",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          151,
+          152,
+          153
+        ]
+      }
+    },
+    {
+      "name": "độ lớn lực cản",
+      "symbol": "None",
+      "unit": "None",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          160,
+          161
+        ]
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "formula": "D = m / V",
+      "meaning": "Khối lượng riêng",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "v = s / t",
+      "meaning": "Tốc độ chuyển động",
+      "cluster": "mechanics",
+      "occurrences": 2,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "formula": "1 A = 1000 mA",
+      "meaning": "Đổi đơn vị cường độ dòng điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          99,
+          100,
+          101
+        ]
+      }
+    },
+    {
+      "formula": "1 kV = 1000 V",
+      "meaning": "Đổi đơn vị hiệu điện thế",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          99,
+          100,
+          101
+        ]
+      }
+    },
+    {
+      "formula": "1 mV = 0,001 V",
+      "meaning": "Đổi đơn vị hiệu điện thế",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          99,
+          100,
+          101
+        ]
+      }
+    },
+    {
+      "formula": "A = Fs",
+      "meaning": "Công của một lực",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "formula": "A = Fs\\cos\\alpha",
+      "meaning": "Công của lực khi vật dịch chuyển không theo phương của lực",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "formula": "Delta l = l - l_0",
+      "meaning": "Độ dãn của lò xo",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          151,
+          152,
+          153
+        ]
+      }
+    },
+    {
+      "formula": "FA = d.V",
+      "meaning": "Độ lớn lực đẩy Archimedes",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          73,
+          74,
+          75
+        ]
+      }
+    },
+    {
+      "formula": "G = 25 / f",
+      "meaning": "Số bội giác của kính lúp",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "formula": "G = beta / alpha",
+      "meaning": "Số bội giác tính theo tỉ số giữa góc trông ảnh và góc trông vật",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    {
+      "formula": "I = I_1 + I_2",
+      "meaning": "Cường độ dòng điện trong mạch chính của đoạn mạch song song gồm hai điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "I = I_1 + I_2 + ... + I_n",
+      "meaning": "Cường độ dòng điện trong mạch chính của đoạn mạch song song gồm n điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "I = I_1 = I_2",
+      "meaning": "Cường độ dòng điện trong đoạn mạch nối tiếp gồm hai điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "I = I_1 = I_2 = \\dots = I_n",
+      "meaning": "Cường độ dòng điện trong đoạn mạch nối tiếp gồm n điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "I = U / R",
+      "meaning": "Định luật Ohm",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "formula": "Khoảng cách an toàn = tốc độ × 3",
+      "meaning": "Quy tắc 3 giây tính gần đúng khoảng cách an toàn với xe trước",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "formula": "OF = f",
+      "meaning": "Tiêu cự của thấu kính",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "formula": "P = 10m",
+      "meaning": "Trọng lượng của vật",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "formula": "P = A / t",
+      "meaning": "Công suất",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "formula": "P = UI",
+      "meaning": "Công suất điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "formula": "P \\approx 10 \\cdot m",
+      "meaning": "Số đo trọng lượng P gần bằng 10 lần số đo khối lượng m của nó",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          154,
+          155,
+          156
+        ]
+      }
+    },
+    {
+      "formula": "Q = mc(t_2 - t_1)",
+      "meaning": "Nhiệt lượng cần cung cấp cho nước",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "formula": "R = U / I",
+      "meaning": "Điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "formula": "R = ρ * l / S",
+      "meaning": "Công thức tính điện trở của một đoạn dây dẫn",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "formula": "R_{tđ} = R_1 + R_2",
+      "meaning": "Điện trở tương đương của đoạn mạch nối tiếp gồm hai điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "R_{tđ} = R_1 + R_2 + ... + R_n",
+      "meaning": "Điện trở tương đương của đoạn mạch nối tiếp gồm n điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "V = a . b . c",
+      "meaning": "Tính thể tích hình hộp chữ nhật",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "V_sỏi = V_2 - V_1",
+      "meaning": "Thể tích của hòn sỏi",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "W = UIt",
+      "meaning": "Năng lượng điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "formula": "W_c = W_đ + W_t = \\frac{1}{2}mv^2 + Ph",
+      "meaning": "Cơ năng bằng tổng động năng và thế năng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "formula": "W_d = \\frac{1}{2}mv^2",
+      "meaning": "Động năng của vật",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "formula": "W_t = Ph",
+      "meaning": "Thế năng trọng trường của vật",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "formula": "\\frac{1}{R_{tđ}} = \\frac{1}{R_1} + \\frac{1}{R_2}",
+      "meaning": "Điện trở tương đương của đoạn mạch song song gồm hai điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "\\frac{1}{R_{tđ}} = \\frac{1}{R_1} + \\frac{1}{R_2} + ... + \\frac{1}{R_n}",
+      "meaning": "Điện trở tương đương của đoạn mạch song song gồm n điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "\\frac{\\sin i}{\\sin r} = n_{21} = \\frac{n_2}{n_1}",
+      "meaning": "Chiết suất tỉ đối",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "formula": "\\sin i_{th} = \\frac{n_2}{n_1}",
+      "meaning": "Tính góc tới hạn phản xạ toàn phần",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          30,
+          31,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "formula": "d = P / V",
+      "meaning": "Trọng lượng riêng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          56,
+          57,
+          58
+        ]
+      }
+    },
+    {
+      "formula": "f = (L^2 - l^2) / (4L)",
+      "meaning": "Tiêu cự thấu kính hội tụ theo phương pháp Bessel",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "formula": "f = (d + d') / 4",
+      "meaning": "Tiêu cự thấu kính hội tụ",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47,
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "formula": "i = i'",
+      "meaning": "Góc phản xạ bằng góc tới",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          78,
+          79,
+          80,
+          81
+        ]
+      }
+    },
+    {
+      "formula": "m_n = m_2 - m_1",
+      "meaning": "Khối lượng nước trong ống đong",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "formula": "n = \\frac{\\sin i}{\\sin r}",
+      "meaning": "Biểu thức định luật khúc xạ ánh sáng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "formula": "n = \\frac{c}{v}",
+      "meaning": "Chiết suất tuyệt đối",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "formula": "n_1 \\sin i = n_2 \\sin r",
+      "meaning": "Định luật khúc xạ ánh sáng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          30,
+          31,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "formula": "p = F / S",
+      "meaning": "Áp suất",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "formula": "s = v * t",
+      "meaning": "Quãng đường bằng tốc độ nhân với thời gian",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          53,
+          54,
+          55
+        ]
+      }
+    },
+    {
+      "formula": "s = v . t",
+      "meaning": "Quãng đường đi được",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    },
+    {
+      "formula": "t (°F) = (t (°C) × 1,8) + 32",
+      "meaning": "Quy đổi nhiệt độ từ độ C sang độ Fa-ren-hai",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "formula": "t = s / v",
+      "meaning": "Thời gian đi quãng đường",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "title": "Thí nghiệm 1",
+      "cluster": "mechanics",
+      "occurrences": 3,
+      "grades": [
+        6,
+        8
+      ],
+      "pages_by_grade": {
+        "6": [
+          145
+        ],
+        "8": [
+          56,
+          84
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm 2",
+      "cluster": "mechanics",
+      "occurrences": 3,
+      "grades": [
+        6,
+        8,
+        9
+      ],
+      "pages_by_grade": {
+        "6": [
+          145
+        ],
+        "8": [
+          56
+        ],
+        "9": [
+          35
+        ]
+      }
+    },
+    {
+      "title": "Chế tạo chiếc la bàn đơn giản",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          93
+        ]
+      }
+    },
+    {
+      "title": "Dùng lực kế kiểm tra độ lớn lực dùng để kéo hộp bút",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          148
+        ]
+      }
+    },
+    {
+      "title": "Dùng đồng hồ bấm giây đo thời gian hát bài \"Đội ca\" của Đội Thiếu niên Tiền phong Hồ Chí Minh",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          23
+        ]
+      }
+    },
+    {
+      "title": "Khi đưa hai đầu của hai thanh nam châm đến gần nhau thì trường hợp nào chúng hút nhau, trường hợp nào chúng đẩy nhau",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          8
+        ]
+      }
+    },
+    {
+      "title": "Khảo sát phương của tia khúc xạ",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          26
+        ]
+      }
+    },
+    {
+      "title": "Kiểm tra chiều từ trường khi thay đổi cực của nguồn điện",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          96
+        ]
+      }
+    },
+    {
+      "title": "Kiểm tra lực từ của nam châm thay đổi khi thay đổi nguồn điện",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          96
+        ]
+      }
+    },
+    {
+      "title": "Kiểm tra từ trường xung quanh nam châm điện khi đóng hoặc ngắt công tắc điện",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          96
+        ]
+      }
+    },
+    {
+      "title": "Mô tả quá trình thực hiện công trong các ví dụ thông qua việc xác định lực tác dụng lên vật và quãng đường vật dịch chuyển theo hướng của lực",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          22
+        ]
+      }
+    },
+    {
+      "title": "Mắc mạch điện gồm pin, bóng đèn, công tắc, dây nối",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          91
+        ]
+      }
+    },
+    {
+      "title": "Nhúng chiếc đũa vào cốc nước thì ta thấy đũa như bị gãy ở mặt nước",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          8
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm 1: Khảo sát tác dụng của áp suất chất lỏng lên vật đặt trong nó",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          67
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm 1: Tìm hiểu hiện tượng tán sắc ánh sáng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          34
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm 1: Đưa thanh nam châm thẳng và nam châm hình chữ U lại gần các vật sắt, thép, đồng, nhôm, gỗ",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          86
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm 2: Nghiên cứu sự truyền áp suất chất lỏng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          68
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm 2: Tương tác giữa các vật nhiễm điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          84
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm 2: Đặt một kim nam châm nằm cân bằng trên một mũi nhọn",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          87
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm 3: Chứng tỏ sự tồn tại của áp suất khí quyển",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          69
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm của Brown về chuyển động của các hạt phấn hoa trong nước",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          105
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm dòng điện với hai điện nghiệm",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          88
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm gảy đàn, gõ vào âm thoa",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          61
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm khảo sát khả năng sinh ra dòng điện của các nguồn điện với hiệu điện thế khác nhau",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          100
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm khảo sát moment lực với các vị trí treo quả nặng khác nhau",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          77
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm khảo sát tác dụng của chất lỏng lên vật đặt trong chất lỏng (Đo độ lớn của lực đẩy Archimedes)",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          74
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm kiểm tra dự đoán về tính chất ảnh của vật qua gương phẳng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          82
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm kiểm tra đặc điểm ảnh của vật qua thấu kính",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          45
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm làm quay thanh nhựa cứng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          76
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm mô tả sự nở vì nhiệt của chất lỏng",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          26
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm quan sát thước dao động",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          64
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm quan sát đường truyền ánh sáng qua thấu kính",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          42
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm so sánh nội năng và động năng phân tử của nước",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          106
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm sự nở vì nhiệt của chất khí",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          120
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm sự nở vì nhiệt của chất lỏng",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          119
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm sự truyền nhiệt bằng đối lưu",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          113
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm thu năng lượng từ ánh sáng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          72
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu bức xạ nhiệt",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          114
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu mối quan hệ giữa độ sáng của bóng đèn, số chỉ trên ampe kế và mức độ mạnh yếu của dòng điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          99
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu sự dẫn nhiệt",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          112
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu sự nở vì nhiệt của các chất rắn khác nhau",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          118
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu sự phụ thuộc của cường độ dòng điện vào hiệu điện thế",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          54
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu sự định hướng của kim nam châm",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          88
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu tác dụng của áp lực",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          64
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu tác dụng hoá học của dòng điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          96
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu tác dụng phát sáng của dòng điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          95
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu tính chất của điện trở",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          53
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu tương tác giữa hai nam châm",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          88
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu vật dẫn điện và vật không dẫn điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          89
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu vật phản xạ âm tốt, vật phản xạ âm kém",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          69
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu về tác dụng nhiệt của dòng điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          95
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu đặc điểm của đoạn mạch nối tiếp",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          60
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tìm hiểu đặc điểm của đoạn mạch song song",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          62
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tạo dòng điện xoay chiều",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          70
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tạo mô hình tia sáng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          74
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tạo sóng âm",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          60
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm tạo từ phổ",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          90
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm vùng tối do nguồn sáng hẹp",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          75
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm vùng tối do nguồn sáng rộng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          76
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về các lực ma sát",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          157
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về dòng điện cảm ứng bằng cách thay đổi tiết diện của cuộn dây",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          69
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về dòng điện cảm ứng dùng nam châm quay",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          69
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về dòng điện cảm ứng dùng nam châm điện",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          68
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về dòng điện cảm ứng dùng thanh nam châm vĩnh cửu",
+      "cluster": "magnetism",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          67
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về lực cản của nước",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          160
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về môi trường truyền âm trong chân không",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          63
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về mối liên hệ giữa độ dãn của lò xo và khối lượng của vật treo vào lò xo",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          152
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về mối quan hệ giữa biên độ dao động của nguồn âm và biên độ của sóng âm; biên độ của sóng âm và độ to của âm",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          64
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về mối quan hệ giữa tần số của nguồn âm và tần số dao động của sóng âm; tần số và độ cao của âm",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          66
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về phản xạ toàn phần",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          30
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về sự bảo toàn năng lượng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          169
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về sự chuyển hoá động năng – thế năng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          19
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về sự nở vì nhiệt của các chất lỏng khác nhau",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          120
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về sự thay đổi nội năng của nước và quả cầu kim loại",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          107
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm về tác dụng từ của dòng điện xoay chiều",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          73
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm âm truyền trong chất lỏng",
+      "cluster": "acoustics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          62
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm đo lực tác dụng vào đòn bẩy AB",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          79
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm đo năng lượng nhiệt bằng joulemeter",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          109
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm đo tiêu cự của thấu kính hội tụ",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          47
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm đo tốc độ dùng đồng hồ đo thời gian hiện số và cổng quang điện",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          51
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm đun nước",
+      "cluster": "thermal",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          108
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm định luật phản xạ ánh sáng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          79
+        ]
+      }
+    },
+    {
+      "title": "Thí nghiệm: Quả bóng nảy",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          170
+        ]
+      }
+    },
+    {
+      "title": "Thổi xe đồ chơi",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          162
+        ]
+      }
+    },
+    {
+      "title": "Tìm hiểu hiện tượng khúc xạ ánh sáng",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          25
+        ]
+      }
+    },
+    {
+      "title": "Tìm hiểu mối liên hệ giữa góc khúc xạ và góc tới",
+      "cluster": "optics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          26
+        ]
+      }
+    },
+    {
+      "title": "Tìm hiểu mối quan hệ giữa độ lớn của lực ma sát trượt và diện tích tiếp xúc của vật với mặt phẳng vật chuyển động",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          6
+        ]
+      }
+    },
+    {
+      "title": "Tự làm mô hình tuabin hoạt động bằng nguồn năng lượng tái tạo",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          175
+        ]
+      }
+    },
+    {
+      "title": "Vẽ đồ thị quãng đường – thời gian cho chuyển động thẳng",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          53
+        ]
+      }
+    },
+    {
+      "title": "Xác định khối lượng riêng của một lượng nước",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          60
+        ]
+      }
+    },
+    {
+      "title": "Xác định khối lượng riêng của một vật có hình dạng bất kì không thấm nước",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          61
+        ]
+      }
+    },
+    {
+      "title": "Xác định khối lượng riêng của một vật hình hộp chữ nhật",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          59
+        ]
+      }
+    },
+    {
+      "title": "dùng lực kế kiểm tra trọng lượng của một số vật",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          154
+        ]
+      }
+    },
+    {
+      "title": "dùng lực kế đo trọng lượng của các quả cân khối lượng 100 g, 200 g, 500 g",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          155
+        ]
+      }
+    },
+    {
+      "title": "Đo chiều dài và độ dày của quyển sách Khoa học tự nhiên 6",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          19
+        ]
+      }
+    },
+    {
+      "title": "Đo công suất của tim bằng cách sử dụng một đồng hồ bấm giây",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        9
+      ],
+      "pages_by_grade": {
+        "9": [
+          24
+        ]
+      }
+    },
+    {
+      "title": "Đo cường độ dòng điện",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          102
+        ]
+      }
+    },
+    {
+      "title": "Đo hiệu điện thế",
+      "cluster": "electricity",
+      "occurrences": 1,
+      "grades": [
+        8
+      ],
+      "pages_by_grade": {
+        "8": [
+          103
+        ]
+      }
+    },
+    {
+      "title": "Đo khối lượng cuốn sách Khoa học tự nhiên 7 bằng cân điện tử",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          9
+        ]
+      }
+    },
+    {
+      "title": "Đo lực ma sát trượt của một miếng gỗ hình hộp chữ nhật chuyển động đều trên mặt bàn, trên hai mặt tiếp xúc khác nhau",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          7
+        ]
+      }
+    },
+    {
+      "title": "Đo thể tích vật rắn không thấm nước, bỏ lọt bình chia độ",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          19
+        ]
+      }
+    },
+    {
+      "title": "Đo thể tích vật rắn không thấm nước, không bỏ lọt bình chia độ",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          19
+        ]
+      }
+    },
+    {
+      "title": "Đo tốc độ của một ô tô đồ chơi chạy trên một mặt dốc",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        7
+      ],
+      "pages_by_grade": {
+        "7": [
+          49
+        ]
+      }
+    },
+    {
+      "title": "ước lượng thời gian đi bộ một vòng quanh lớp học",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          22
+        ]
+      }
+    },
+    {
+      "title": "Ống chỉ biết lăn",
+      "cluster": "mechanics",
+      "occurrences": 1,
+      "grades": [
+        6
+      ],
+      "pages_by_grade": {
+        "6": [
+          169
+        ]
+      }
+    }
+  ]
+}

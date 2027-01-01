@@ -1,0 +1,295 @@
+[
+  {
+    "id": "exp_khtn6_dissolve_substances",
+    "grade": 6,
+    "titleVi": "Hòa tan muối ăn, đường ăn và đá vôi trong nước",
+    "sgkRef": "KHTN 6 - KNTT, tr. 58–59",
+    "steps": [
+      {
+        "stepIndex": 0,
+        "instructionVi": "Rót Nước cất (H₂O) vào cốc thủy tinh.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "water_l"
+      },
+      {
+        "stepIndex": 1,
+        "instructionVi": "Thêm Sodium chloride (Muối ăn — NaCl) vào cốc để quan sát sự hòa tan.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "nacl_s"
+      },
+      {
+        "stepIndex": 2,
+        "instructionVi": "Khuấy đều dung dịch bằng đũa thủy tinh.",
+        "expectedAction": "stir"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "questionVi": "Trong các chất muối ăn, đường ăn và bột đá vôi, chất nào KHÔNG tan trong nước?",
+        "options": [
+          "Bột đá vôi (CaCO₃)",
+          "Muối ăn (NaCl)",
+          "Đường ăn (saccharose)",
+          "Cả ba chất đều tan hoàn toàn"
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Muối ăn và đường ăn tan hoàn toàn tạo dung dịch đồng nhất, còn đá vôi CaCO₃ không tan trong nước."
+      }
+    ]
+  },
+  {
+    "id": "exp_khtn6_separate_mixtures",
+    "grade": 6,
+    "titleVi": "Tách chất khỏi hỗn hợp: Lọc nước đục & Chiết dầu ăn – nước",
+    "sgkRef": "KHTN 6 - KNTT, tr. 61–62",
+    "steps": [
+      {
+        "stepIndex": 0,
+        "instructionVi": "Rót Nước cất (H₂O) vào cốc thủy tinh.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "water_l"
+      },
+      {
+        "stepIndex": 1,
+        "instructionVi": "Thêm Dầu ăn hoặc Đất/Cát để tạo hỗn hợp không đồng nhất.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "cooking_oil_l"
+      },
+      {
+        "stepIndex": 2,
+        "instructionVi": "Khuấy đều rồi quan sát sự phân lớp vật lý.",
+        "expectedAction": "stir"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "questionVi": "Phương pháp nào thích hợp nhất để tách dầu ăn ra khỏi hỗn hợp dầu ăn và nước?",
+        "options": [
+          "Phương pháp chiết",
+          "Phương pháp cô cạn",
+          "Phương pháp lọc qua giấy lọc",
+          "Dùng nam châm"
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Dầu ăn không tan và nhẹ hơn nước nên tách thành hai lớp chất lỏng rõ rệt, dùng phễu chiết để tách."
+      }
+    ]
+  },
+  {
+    "id": "exp_khtn8_acid_base_neutralization",
+    "grade": 8,
+    "titleVi": "Nhận biết acid/base bằng quỳ tím, phenolphthalein & trung hòa NaOH + HCl",
+    "sgkRef": "KHTN 8 - KNTT, tr. 40",
+    "steps": [
+      {
+        "stepIndex": 0,
+        "instructionVi": "Rót dung dịch Sodium hydroxide (NaOH) vào cốc thủy tinh.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "naoh_aq"
+      },
+      {
+        "stepIndex": 1,
+        "instructionVi": "Nhỏ dung dịch Phenolphthalein vào cốc để thấy dung dịch chuyển màu hồng cánh sen.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "phenolphthalein_aq"
+      },
+      {
+        "stepIndex": 2,
+        "instructionVi": "Nhỏ dung dịch Hydrochloric acid (HCl) để trung hòa và làm mất màu hồng.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "hcl_aq"
+      },
+      {
+        "stepIndex": 3,
+        "instructionVi": "Nhúng giấy quỳ tím kiểm tra pH = 7,0 sau trung hòa.",
+        "expectedAction": "dip_litmus",
+        "targetChemicalId": "litmus_paper"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "questionVi": "Dung dịch phenolphthalein không màu chuyển sang màu gì khi nhỏ vào dung dịch NaOH?",
+        "options": [
+          "Màu hồng",
+          "Màu xanh lam",
+          "Màu vàng chanh",
+          "Không đổi màu"
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Phenolphthalein hóa hồng trong môi trường base (pH >= 8,3) và mất màu khi trung hòa vừa đủ bằng acid HCl."
+      }
+    ]
+  },
+  {
+    "id": "exp_khtn8_cuso4_naoh",
+    "grade": 8,
+    "titleVi": "Phản ứng tạo kết tủa Copper(II) hydroxide (CuSO₄ + 2NaOH)",
+    "sgkRef": "KHTN 8 - KNTT, tr. 50–51",
+    "steps": [
+      {
+        "stepIndex": 0,
+        "instructionVi": "Rót dung dịch Copper(II) sulfate (CuSO₄) vào cốc thủy tinh.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "cuso4_aq",
+        "safetyRuleViolatedIfSkipped": "Chưa chuẩn bị dung dịch muối đồng ban đầu."
+      },
+      {
+        "stepIndex": 1,
+        "instructionVi": "Thêm dung dịch Sodium hydroxide (NaOH) vào cốc chứa CuSO₄.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "naoh_aq"
+      },
+      {
+        "stepIndex": 2,
+        "instructionVi": "Nhúng giấy quỳ tím kiểm tra môi trường pH sau phản ứng.",
+        "expectedAction": "dip_litmus",
+        "targetChemicalId": "litmus_paper"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "questionVi": "Hiện tượng chính khi cho dung dịch NaOH tác dụng với dung dịch CuSO₄ là gì?",
+        "options": [
+          "Xuất hiện kết tủa keo màu xanh lam không tan, không có bọt khí.",
+          "Sủi bọt khí không màu mạnh và dung dịch hóa hồng.",
+          "Không có hiện tượng gì xảy ra.",
+          "Xuất hiện kết tủa trắng và tỏa khói đen."
+        ],
+        "correctIndex": 0,
+        "explanationVi": "CuSO₄ + 2NaOH → Cu(OH)₂↓ (xanh lam) + Na₂SO₄, hoàn toàn không sinh khí."
+      }
+    ]
+  },
+  {
+    "id": "exp_khtn8_caco3_hcl_co2",
+    "grade": 8,
+    "titleVi": "Phản ứng đá vôi CaCO₃ + HCl tạo khí CO₂ & kiểm chứng nước vôi trong",
+    "sgkRef": "KHTN 8 - KNTT, tr. 49–51",
+    "steps": [
+      {
+        "stepIndex": 0,
+        "instructionVi": "Cho mẩu Đá vôi (Calcium carbonate — CaCO₃) vào cốc thủy tinh.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "caco3_s"
+      },
+      {
+        "stepIndex": 1,
+        "instructionVi": "Rót Hydrochloric acid (HCl) vào cốc để quan sát sủi bọt khí CO₂.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "hcl_aq"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "questionVi": "Khí sinh ra khi cho đá vôi CaCO₃ tác dụng với dung dịch HCl là khí nào?",
+        "options": [
+          "Carbon dioxide (CO₂)",
+          "Hydrogen (H₂)",
+          "Oxygen (O₂)",
+          "Nitrogen (N₂)"
+        ],
+        "correctIndex": 0,
+        "explanationVi": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑; khí CO₂ làm đục nước vôi trong Ca(OH)₂."
+      }
+    ]
+  },
+  {
+    "id": "exp_khtn8_h2o2_mno2_catalyst",
+    "grade": 8,
+    "titleVi": "Ảnh hưởng của chất xúc tác MnO₂ đến tốc độ phân hủy H₂O₂",
+    "sgkRef": "KHTN 8 - KNTT, tr. 33",
+    "steps": [
+      {
+        "stepIndex": 0,
+        "instructionVi": "Rót dung dịch Hydrogen peroxide (H₂O₂) vào cốc thủy tinh.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "h2o2_aq"
+      },
+      {
+        "stepIndex": 1,
+        "instructionVi": "Thêm một ít bột đen Manganese(IV) oxide (MnO₂) làm xúc tác.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "mno2_s"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "questionVi": "Vai trò của bột MnO₂ trong thí nghiệm phân hủy dung dịch H₂O₂ là gì?",
+        "options": [
+          "Chất xúc tác làm tăng mạnh tốc độ phản ứng nhưng không bị tiêu hao.",
+          "Chất tham gia phản ứng chuyển hóa hoàn toàn thành khí O₂.",
+          "Chất làm ngừng phản ứng.",
+          "Chất chỉ thị đổi màu."
+        ],
+        "correctIndex": 0,
+        "explanationVi": "MnO₂ là chất xúc tác làm tăng tốc độ phân hủy 2H₂O₂ → 2H₂O + O₂↑ mà vẫn còn nguyên sau phản ứng."
+      }
+    ]
+  },
+  {
+    "id": "exp_khtn9_reactivity_series",
+    "grade": 9,
+    "titleVi": "Xây dựng dãy hoạt động hóa học: Fe/Cu với HCl và Cu với AgNO₃",
+    "sgkRef": "KHTN 9 - KNTT, tr. 92–93",
+    "steps": [
+      {
+        "stepIndex": 0,
+        "instructionVi": "Cho dây Copper (Cu) vào dung dịch Silver nitrate (AgNO₃) để thấy Ag kết tủa và dung dịch hóa xanh.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "cu_s"
+      },
+      {
+        "stepIndex": 1,
+        "instructionVi": "Thêm dung dịch Silver nitrate (AgNO₃) vào cốc chứa dây Cu.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "agno3_aq"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "questionVi": "Vì sao Fe tác dụng với HCl sinh khí H₂ còn Cu thì không, nhưng Cu lại đẩy được Ag ra khỏi dung dịch AgNO₃?",
+        "options": [
+          "Do thứ tự hoạt động hóa học giảm dần là Fe > H > Cu > Ag.",
+          "Do Cu đứng trước Fe trong dãy hoạt động hóa học.",
+          "Do Ag mạnh hơn Cu nên tự kết tủa.",
+          "Do HCl không phản ứng với mọi kim loại."
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Trong dãy hoạt động hóa học (K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au), Fe đứng trước H còn Cu đứng sau H nhưng trước Ag."
+      }
+    ]
+  },
+  {
+    "id": "exp_khtn9_starch_iodine",
+    "grade": 9,
+    "titleVi": "Nhận biết hồ tinh bột bằng dung dịch Iodine (I₂)",
+    "sgkRef": "KHTN 9 - KNTT, tr. 136",
+    "steps": [
+      {
+        "stepIndex": 0,
+        "instructionVi": "Rót Hồ tinh bột vào cốc thủy tinh.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "starch_aq"
+      },
+      {
+        "stepIndex": 1,
+        "instructionVi": "Nhỏ vài giọt dung dịch Iodine (I₂) để quan sát màu xanh tím đặc trưng.",
+        "expectedAction": "add_chemical",
+        "targetChemicalId": "i2_aq"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "questionVi": "Khi nhỏ dung dịch iodine (I₂) vào hồ tinh bột ở nhiệt độ thường, dung dịch xuất hiện màu gì?",
+        "options": [
+          "Màu xanh tím đặc trưng",
+          "Màu đỏ gạch",
+          "Màu trắng đục",
+          "Không đổi màu"
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Iodine tương tác với cấu trúc xoắn của tinh bột tạo phức màu xanh tím đặc trưng."
+      }
+    ]
+  }
+]

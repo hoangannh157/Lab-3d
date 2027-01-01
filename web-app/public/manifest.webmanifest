@@ -1,0 +1,18 @@
+{
+  "name": "LabX 3D — Phòng Thí Nghiệm KHTN Ảo (6–9)",
+  "short_name": "LabX 3D",
+  "description": "Phòng thí nghiệm Hóa học & Vật lí 3D chuẩn GDPT 2018 (KHTN 6–9 KNTT), trợ lý SGK Hybrid RAG và 20 bài Ứng dụng Thực tế.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F8FB",
+  "theme_color": "#2563EB",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
