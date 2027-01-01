@@ -257,21 +257,21 @@ export function ArenaPanel({
   };
 
   return (
-    <main className="flex-1 overflow-y-auto bg-[#F6F8FB] p-4 sm:p-6">
-      <div className="mx-auto max-w-6xl space-y-5">
+    <main className="flex-1 overflow-y-auto bg-[#F6F8FB] p-4 sm:p-6 [@media(max-height:520px)]:p-2">
+      <div className="mx-auto max-w-6xl space-y-5 [@media(max-height:520px)]:space-y-2">
         {/* Hero Header */}
-        <section className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
+        <section className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:p-2.5">
           <div>
-            <div className="flex items-center gap-2 text-emerald-700">
-              <Trophy className="h-5 w-5" />
-              <span className="text-xs font-bold uppercase tracking-widest">
+            <div className="flex items-center gap-1.5 text-emerald-700">
+              <Trophy className="h-4 w-4 sm:h-5 sm:w-5" />
+              <span className="text-xs font-bold uppercase tracking-widest [@media(max-height:520px)]:text-[10.5px]">
                 LabX Arena • Thi Đấu Thực Hành KHTN 6–9
               </span>
             </div>
-            <h2 className="mt-1 text-xl font-extrabold text-slate-900">
+            <h2 className="mt-1 text-xl font-extrabold text-slate-900 [@media(max-height:520px)]:mt-0.5 [@media(max-height:520px)]:text-sm">
               Đấu trường Thí nghiệm 3D chuẩn GDPT 2018
             </h2>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-slate-600 [@media(max-height:520px)]:hidden">
               Chấm điểm sư phạm công bằng:{' '}
               <span className="font-mono text-emerald-700">
                 60 (Đúng) + 25 (An toàn) + 15 (Tốc độ nếu đúng &amp; an toàn) − 5 (Thao tác sai)
@@ -286,13 +286,13 @@ export function ArenaPanel({
                 setRoleTab('student');
                 setErrorMsg(null);
               }}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
                 roleTab === 'student'
                   ? 'bg-indigo-600 text-white shadow'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <LogIn className="h-4 w-4" />
+              <LogIn className="h-3.5 w-3.5" />
               <span>Học sinh vào phòng</span>
             </button>
             <button
@@ -301,13 +301,13 @@ export function ArenaPanel({
                 setRoleTab('teacher');
                 setErrorMsg(null);
               }}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition-all cursor-pointer [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
                 roleTab === 'teacher'
                   ? 'bg-blue-600 text-white shadow'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <PlusCircle className="h-4 w-4" />
+              <PlusCircle className="h-3.5 w-3.5" />
               <span>Giáo viên tạo phòng</span>
             </button>
           </div>
@@ -327,16 +327,16 @@ export function ArenaPanel({
           <div className="space-y-4 lg:col-span-7">
             {roleTab === 'student' ? (
               <>
-                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                    <Users className="h-4 w-4 text-emerald-400" />
+                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm [@media(max-height:520px)]:p-3">
+                  <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 [@media(max-height:520px)]:text-xs">
+                    <Users className="h-4 w-4 text-emerald-500" />
                     Tham gia bằng Mã phòng (Không cần đăng nhập)
                   </h3>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-slate-500 [@media(max-height:520px)]:hidden">
                     Dùng mã ẩn danh (vd: <code className="text-emerald-700">HS8A1_01</code>) — hệ thống tuyệt đối không thu thập họ tên thật.
                   </p>
 
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 [@media(max-height:520px)]:mt-2 [@media(max-height:520px)]:gap-2">
                     <label className="space-y-1 text-xs">
                       <span className="font-semibold text-slate-600">Mã phòng (6 ký tự)</span>
                       <input
@@ -345,7 +345,7 @@ export function ArenaPanel({
                         value={joinCode}
                         onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                         placeholder="VD: KHTN8A"
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-base font-bold uppercase tracking-widest text-emerald-700 outline-none focus:border-emerald-400"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-base font-bold uppercase tracking-widest text-emerald-700 outline-none focus:border-emerald-400 [@media(max-height:520px)]:py-1.5 [@media(max-height:520px)]:text-sm"
                       />
                     </label>
                     <label className="space-y-1 text-xs">
@@ -356,7 +356,7 @@ export function ArenaPanel({
                         value={aliasInput}
                         onChange={(e) => setAliasInput(e.target.value)}
                         placeholder="VD: HS8A1_05"
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-blue-500"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-blue-500 [@media(max-height:520px)]:py-1.5 [@media(max-height:520px)]:text-xs"
                       />
                     </label>
                   </div>
@@ -365,7 +365,7 @@ export function ArenaPanel({
                     type="button"
                     disabled={joining}
                     onClick={handleJoinRoom}
-                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-sm font-extrabold text-slate-950 shadow-lg hover:bg-emerald-400 disabled:opacity-60 cursor-pointer"
+                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-sm font-extrabold text-slate-950 shadow-lg hover:bg-emerald-400 disabled:opacity-60 cursor-pointer [@media(max-height:520px)]:mt-2.5 [@media(max-height:520px)]:py-2 [@media(max-height:520px)]:text-xs"
                   >
                     <LogIn className="h-4 w-4" />
                     <span>{joining ? 'Đang kết nối phòng...' : 'Vào phòng thi đấu'}</span>

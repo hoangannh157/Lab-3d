@@ -78,20 +78,21 @@ export function QuickActionBar({
   return (
     <div
       data-testid="quick-action-bar"
-      className="pointer-events-auto absolute bottom-[92px] left-1/2 z-30 flex max-w-[92vw] -translate-x-1/2 flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md [@media(max-height:520px)]:bottom-[54px] [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1.5 [@media(max-height:520px)]:text-[11px]"
+      className="pointer-events-auto absolute bottom-[92px] left-1/2 z-30 flex max-w-[94vw] -translate-x-1/2 flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md [@media(max-height:520px)]:bottom-[48px] [@media(max-height:520px)]:flex-nowrap [@media(max-height:520px)]:justify-start [@media(max-height:520px)]:overflow-x-auto [@media(max-height:520px)]:gap-1 [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px]"
     >
       {/* 1. Vessel Actions */}
       {selection.kind === 'vessel' && (
         <>
-          <span className="mr-1 flex items-center gap-1.5 font-bold text-blue-700">
-            <FlaskConical className="h-3.5 w-3.5" />
-            {VESSEL_LABELS[vesselType]}
+          <span className="mr-0.5 flex shrink-0 items-center gap-1 whitespace-nowrap font-bold text-blue-700">
+            <FlaskConical className="h-3.5 w-3.5 shrink-0" />
+            <span className="[@media(max-height:520px)]:hidden">{VESSEL_LABELS[vesselType]}</span>
+            <span className="hidden [@media(max-height:520px)]:inline">Bình chứa</span>
           </span>
           {!vesselOnTripod ? (
             <button
               type="button"
               onClick={() => onMoveVesselToTripod(true)}
-              className="flex items-center gap-1 rounded-lg border border-orange-300 bg-orange-50 px-2.5 py-1.5 font-semibold text-orange-800 hover:bg-orange-100 cursor-pointer"
+              className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-orange-300 bg-orange-50 px-2.5 py-1.5 font-semibold text-orange-800 hover:bg-orange-100 cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1"
             >
               <Flame className="h-3.5 w-3.5 text-orange-600" />
               Đặt lên kiềng đun
@@ -100,7 +101,7 @@ export function QuickActionBar({
             <button
               type="button"
               onClick={() => onMoveVesselToTripod(false)}
-              className="flex items-center gap-1 rounded-lg border border-blue-300 bg-blue-50 px-2.5 py-1.5 font-semibold text-blue-800 hover:bg-blue-100 cursor-pointer"
+              className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-blue-300 bg-blue-50 px-2.5 py-1.5 font-semibold text-blue-800 hover:bg-blue-100 cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1"
             >
               <ArrowDownToLine className="h-3.5 w-3.5 text-blue-600" />
               Đặt xuống bàn
@@ -109,7 +110,7 @@ export function QuickActionBar({
           <button
             type="button"
             onClick={onStir}
-            className="flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 font-semibold text-indigo-800 hover:bg-indigo-100 cursor-pointer"
+            className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 font-semibold text-indigo-800 hover:bg-indigo-100 cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1"
           >
             <RefreshCw className="h-3.5 w-3.5 text-indigo-600" />
             Khuấy đều
@@ -117,7 +118,7 @@ export function QuickActionBar({
           <button
             type="button"
             onClick={onWashVessel}
-            className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-700 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 cursor-pointer"
+            className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-700 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1"
           >
             <Eraser className="h-3.5 w-3.5 text-amber-600" />
             Rửa sạch
@@ -272,13 +273,14 @@ export function QuickActionBar({
       {/* 6. Staged Chemical Bottle Actions */}
       {selection.kind === 'bottle' && selectedBottle && (
         <>
-          <span className="mr-1 font-bold text-emerald-800">
-            Đã chọn {selectedBottle.formula} — Chạm cốc để rót!
+          <span className="mr-0.5 shrink-0 whitespace-nowrap font-bold text-emerald-800">
+            Đã chọn {selectedBottle.formula}
+            <span className="[@media(max-height:520px)]:hidden"> — Chạm cốc để rót!</span>
           </span>
           <button
             type="button"
             onClick={() => onPourBottle(selectedBottle)}
-            className="flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 font-semibold text-white hover:bg-emerald-700 cursor-pointer"
+            className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-emerald-600 px-2.5 py-1.5 font-semibold text-white hover:bg-emerald-700 cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1"
           >
             Rót ngay
           </button>
@@ -288,7 +290,7 @@ export function QuickActionBar({
               onUnstageBottle(selectedBottle.id);
               onClose();
             }}
-            className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-700 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 cursor-pointer"
+            className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-700 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1"
           >
             <X className="h-3.5 w-3.5 text-rose-600" />
             Cất chai
@@ -300,7 +302,7 @@ export function QuickActionBar({
         type="button"
         onClick={onClose}
         title="Đóng thanh thao tác nhanh"
-        className="ml-0.5 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+        className="ml-0.5 shrink-0 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
       >
         <X className="h-3.5 w-3.5" />
       </button>

@@ -2354,23 +2354,23 @@ export function RealWorldHub({
       )}
 
       {/* RIGHT MAIN STAGE: Full width on Mobile/Tablet, flex-1 min-w-0 on Desktop */}
-      <section className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-6">
-        <div className="mx-auto w-full max-w-4xl space-y-3.5 sm:space-y-4">
+      <section className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-6 [@media(max-height:520px)]:p-2">
+        <div className="mx-auto w-full max-w-4xl space-y-3.5 sm:space-y-4 [@media(max-height:520px)]:space-y-1.5">
           {/* Mobile / Tablet Top Trigger Bar (< 1024px) */}
           <div className="flex items-center justify-between gap-2 lg:hidden">
             <button
               type="button"
               data-testid="mobile-lessons-drawer-btn"
               onClick={() => setMobileDrawerOpen(true)}
-              className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-3.5 py-2 text-xs font-bold text-emerald-800 shadow-xs hover:bg-emerald-50 cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-white px-3.5 py-2 text-xs font-bold text-emerald-800 shadow-xs hover:bg-emerald-50 cursor-pointer [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px]"
             >
-              <Menu className="h-4 w-4 text-emerald-600" />
+              <Menu className="h-3.5 w-3.5 text-emerald-600" />
               <span>Danh sách 20 bài (Lọc)</span>
             </button>
             <button
               type="button"
               onClick={onBackToLab}
-              className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 cursor-pointer"
+              className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 cursor-pointer [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Về Lab 3D</span>
@@ -2474,11 +2474,11 @@ export function RealWorldHub({
               </div>
             </div>
           ) : activeChemScenario ? (
-            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5">
+            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5 [@media(max-height:520px)]:space-y-2 [@media(max-height:520px)]:p-2.5">
               {isViewingMatchedChemExperiment && (
                 <div
                   data-testid="linked-lab-badge"
-                  className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800"
+                  className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800 [@media(max-height:520px)]:hidden"
                 >
                   <Link2 className="h-3.5 w-3.5 text-blue-600" />
                   <span>Liên kết từ thí nghiệm vừa pha: {match.studentMixtureSummaryVi}</span>
@@ -2488,7 +2488,7 @@ export function RealWorldHub({
               {isViewingMatchedChemExperiment && match.safetyLockBannerVi && (
                 <div
                   data-testid="real-world-safety-lock"
-                  className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs leading-relaxed text-rose-900"
+                  className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs leading-relaxed text-rose-900 [@media(max-height:520px)]:p-2"
                 >
                   <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
                   <div>
@@ -2498,12 +2498,12 @@ export function RealWorldHub({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 [@media(max-height:520px)]:pb-1.5">
                 <div className="min-w-0 flex-1">
-                  <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
+                  <h1 className="text-lg font-extrabold tracking-tight text-slate-900 [@media(max-height:520px)]:text-sm">
                     {activeChemScenario.titleVi}
                   </h1>
-                  <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-blue-700">
+                  <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-blue-700 [@media(max-height:520px)]:mt-0.5 [@media(max-height:520px)]:text-[11px]">
                     <BookOpen className="h-3.5 w-3.5 shrink-0" />
                     <span>{activeChemScenario.gradeRef}</span>
                     <span className="text-slate-300">•</span>
@@ -2517,7 +2517,7 @@ export function RealWorldHub({
                     type="button"
                     data-testid="realworld-sgk-figure-btn"
                     onClick={() => setSgkModalFigure(activeSgkFigure)}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100 cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100 cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px]"
                   >
                     <BookOpen className="h-3.5 w-3.5 text-blue-600" />
                     <span>Xem hình SGK (tr. {activeSgkFigure.printed_page})</span>
@@ -2556,23 +2556,23 @@ export function RealWorldHub({
             </div>
           ) : (
             activePhysScenario && (
-              <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5">
+              <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5 [@media(max-height:520px)]:space-y-2 [@media(max-height:520px)]:p-2.5">
                 {isViewingMatchedPhysExperiment && (
                   <div
                     data-testid="linked-physics-badge"
-                    className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-800"
+                    className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-800 [@media(max-height:520px)]:hidden"
                   >
                     <Link2 className="h-3.5 w-3.5 text-orange-600" />
                     <span>Liên kết từ thí nghiệm Vật lí đang mở: {physicsMatch.labTitleVi}</span>
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 [@media(max-height:520px)]:pb-1.5">
                   <div className="min-w-0 flex-1">
-                    <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
+                    <h1 className="text-lg font-extrabold tracking-tight text-slate-900 [@media(max-height:520px)]:text-sm">
                       {activePhysScenario.titleVi}
                     </h1>
-                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-orange-700">
+                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-orange-700 [@media(max-height:520px)]:mt-0.5 [@media(max-height:520px)]:text-[11px]">
                       <BookOpen className="h-3.5 w-3.5 shrink-0" />
                       <span>{activePhysScenario.gradeRef}</span>
                       <span className="text-slate-300">•</span>
@@ -2586,7 +2586,7 @@ export function RealWorldHub({
                       type="button"
                       data-testid="realworld-sgk-figure-btn"
                       onClick={() => setSgkModalFigure(activeSgkFigure)}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-800 hover:bg-orange-100 cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-800 hover:bg-orange-100 cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px]"
                     >
                       <BookOpen className="h-3.5 w-3.5 text-orange-600" />
                       <span>Xem hình SGK (tr. {activeSgkFigure.printed_page})</span>

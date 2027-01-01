@@ -203,14 +203,14 @@ export function GuidedLessonPlayer({
   };
 
   return (
-    <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/90 p-3">
+    <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/90 p-3 [@media(max-height:520px)]:space-y-1 [@media(max-height:520px)]:p-1.5">
       {/* Row 1: Play/Pause + Voice Toggle + 3-Step Milestone Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 [@media(max-height:520px)]:flex-nowrap [@media(max-height:520px)]:gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 [@media(max-height:520px)]:flex-nowrap">
           <button
             type="button"
             onClick={handleTogglePlay}
-            className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer ${
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer [@media(max-height:520px)]:px-2.5 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
               playing
                 ? 'bg-orange-600 hover:bg-orange-700'
                 : 'bg-blue-600 hover:bg-blue-700'
@@ -224,7 +224,8 @@ export function GuidedLessonPlayer({
             ) : (
               <>
                 <Play className="h-3.5 w-3.5 fill-current" />
-                <span>Nghe giảng &amp; Xem minh họa</span>
+                <span className="[@media(max-height:520px)]:hidden">Nghe giảng &amp; Xem minh họa</span>
+                <span className="hidden [@media(max-height:520px)]:inline">Nghe giảng</span>
               </>
             )}
           </button>
@@ -232,7 +233,7 @@ export function GuidedLessonPlayer({
           <button
             type="button"
             onClick={() => setVoiceEnabled((v) => !v)}
-            className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
               voiceEnabled
                 ? 'border-blue-200 bg-white text-blue-800 hover:bg-blue-50'
                 : 'border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200'
@@ -244,7 +245,7 @@ export function GuidedLessonPlayer({
             ) : (
               <VolumeX className="h-3.5 w-3.5" />
             )}
-            <span className="hidden sm:inline">{voiceEnabled ? 'Giọng đọc: Bật' : 'Giọng đọc: Tắt'}</span>
+            <span className="hidden sm:inline [@media(max-height:520px)]:hidden">{voiceEnabled ? 'Giọng đọc: Bật' : 'Giọng đọc: Tắt'}</span>
           </button>
 
           {step > 0 && (
@@ -266,7 +267,7 @@ export function GuidedLessonPlayer({
         </div>
 
         {/* 3 Milestones: 1. Tình huống -> 2. Cơ chế tự chạy -> 3. Đến lượt em làm! */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1 [@media(max-height:520px)]:flex-nowrap [@media(max-height:520px)]:overflow-x-auto">
           {STEP_LABELS.map((item) => {
             const isActive = step === item.step;
             const isPassed = step > item.step || (item.step === 3 && challengeDone);
@@ -278,7 +279,7 @@ export function GuidedLessonPlayer({
                   onChangeStep(item.step);
                   onChangePlaying(item.step !== 3);
                 }}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-0.5 [@media(max-height:520px)]:text-[10.5px] ${
                   isActive
                     ? item.step === 3
                       ? 'bg-emerald-600 text-white shadow-xs'
@@ -337,7 +338,7 @@ export function GuidedLessonPlayer({
           )}
         </div>
       ) : (
-        <p className="text-[11.5px] text-slate-600">
+        <p className="text-[11.5px] text-slate-600 [@media(max-height:520px)]:hidden">
           Bấm <strong className="text-blue-700">Nghe giảng &amp; Xem minh họa</strong> để nghe thuyết minh tiếng Việt kết hợp hoạt cảnh tự chạy 2 bước, sau đó dừng lại để em tự tay thực hành.
         </p>
       )}

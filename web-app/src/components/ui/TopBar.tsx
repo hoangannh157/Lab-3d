@@ -157,7 +157,7 @@ export function TopBar({
             <button
               type="button"
               onClick={() => onChangeSubjectMode('arena')}
-              className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer sm:px-3 sm:text-xs [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
+              className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold cursor-pointer sm:px-3 sm:text-xs [@media(max-height:520px)]:px-2 [@media(max-height:520px)]:py-1 [@media(max-height:520px)]:text-[11px] ${
                 subjectMode === 'arena'
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-slate-700 hover:bg-white hover:text-indigo-700'
